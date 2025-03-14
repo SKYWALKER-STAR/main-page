@@ -1,0 +1,159 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-AU">
+  <head>
+    <meta http-equiv="content-type" content="application/xhtml+xml; charset=UTF-8" />
+    <meta name="author" content="haran" />
+    <meta name="generator" content="haran" />
+
+    <!-- Navigational metadata for large websites (an accessibility feature): -->
+    <link rel="top"      href="./index.html" title="Homepage" />
+    <link rel="up"       href="./index.html" title="Up" />
+    <link rel="first"    href="./index.html" title="First page" />
+    <link rel="previous" href="./index.html" title="Previous page" />
+    <link rel="next"     href="./index.html" title="Next page" />
+    <link rel="last"     href="./index.html" title="Last page" />
+    <link rel="toc"      href="./index.html" title="Table of contents" />
+    <link rel="index"    href="./index.html" title="Site map" />
+
+    <link rel="stylesheet" type="text/css" href="./gila-screen.css" media="screen" title="Gila (screen)" />
+    <link rel="stylesheet" type="text/css" href="./gila-print.css" media="print" />
+
+    <title>鸣的主页</title>
+    <style type="text/css">
+<!--
+.style1 {color: #C1FF64}
+-->
+    </style>
+</head>
+
+  <body>
+    <!-- For non-visual user agents: -->
+      <div id="top"><a href="#main-copy" class="doNotDisplay doNotPrint">Skip to main content.</a></div>
+
+    <!-- ##### Header ##### -->
+
+    <div id="header">
+      <h1 class="headerTitle">
+	      <a href="./index" title="Browse to homepage">鸣<span>的主页</span></a>
+      </h1>
+
+      <div class="subHeader">
+        <span class="doNotDisplay">Navigation: </span>
+        <a href="./index.html">工作经历</a> |
+        <a href="./index-scripts.html">命令笔记</a> |
+        <a href="http://8.134.95.226:8089/grafana">监控面板</a> |
+        <a href="./index-rent.html">租房日记</a> |
+      </div>
+    </div>
+
+    <div id="side-bar">
+
+      <!-- ##### Left Sidebar ##### -->
+
+      <div class="leftSideBar">
+        <p class="sideBarTitle">运维笔记</p>
+        <ul>
+          <li><a href="http://8.134.95.226:8089">命令笔记</a></li>
+          <li><a href="#cross-browser" title="Improved cross-browser compatibility">故障笔记</a></li>
+          <li><a href="#stylesheets" title="Modified stylesheets">优化笔记</a></li>
+          <li><a href="#accessibility" title="Improved accessibility">部署笔记</a></li>
+        </ul>
+
+        <p class="sideBarTitle">相关站点</p>
+        <ul>
+          <li><a href="https://github.com/SKYWALKER-STAR?tab=repositories">Github</a></li>
+          <li><a href="https://blog.csdn.net/SYN_ACK?spm=1000.2115.3001.5343">CSDN</a></li>
+          <li><a href="http://www.oswd.org/browse.php">自建Git仓库</a></li>
+        </ul>
+
+      </div>
+
+      <!-- ##### Right Sidebar ##### -->
+
+      <div class="rightSideBar">
+        <p class="sideBarTitle">新闻-2024-07-28</p>
+
+	<div class="sideBarText"><strong>周日</strong><br />
+          <a href="./index.html">时间安排</a>&nbsp;|&nbsp;<a href="./index.html">完成情况</a> </div>
+	<!-- <a href="./index.html" class="more">more news &raquo;</a> -->
+
+        <p class="sideBarTitle">下载专区</p>
+
+        <div class="sideBarText"><strong>简历</strong><br />
+          <a href="./doc/brief.pdf">预览</a>&nbsp;|&nbsp;<a href="./brief.html">下载</a></div>
+        <div class="sideBarText"><strong>名片</strong><br />
+          <a href="./index.html">预览</a>&nbsp;|&nbsp;<a href="./index.html">下载</a></div>
+        <div class="sideBarText"><strong>1寸证件照</strong><br />
+          <a href="./index.html">预览</a>&nbsp;|&nbsp;<a href="./index.html">下载</a></div>
+
+      </div>
+
+    </div>
+
+    <!-- ##### Main Copy ##### -->
+
+    <div id="main-copy">
+	    <h1 id="introduction" style="border-top: none; padding-top: 0;">关于本站</h1><br>
+	    <p>本站致力于收集Linux系统运维相关知识、方法及经验，积累在日常运维工作中所遇到的难题及解决过程，致力于打造一个专业的Linux系统运维站点。<br ><br >本站包括的内容有:</p>
+
+	    <p><strong><a href="./index.html">工作经历</a></strong></p>
+	    <p>记录了我的工作经历</p>
+	    <p><strong><a href="./index-scripts.html">命令笔记</a></strong></p>
+	    <p>记录了我在工作中常使用的命令笔记</p>
+	    <p><strong><a href="http://8.134.95.226:8089/grafana">监控面板</a></strong></p>
+	    <p>一套Grafana + Prometheus + Prometheus Exporter搭建的监控系统，其中收集了各种中间件的监控面板，欢迎访问</p>
+	    <p><strong><a href="./index-rent.html">租房日记</a></strong></p>
+	    <p>维护了一些租房信息，信息来源为安居客，欢迎下载</p>
+      </p>
+
+      <h1 id="cross-browser">关于我</h1>
+      <p >本人2023年大学本科毕业，毕业后在机缘巧合之下入职一家致力事于数字化政府建设的互联网公司，从事Linux运维工作。日常的工作内容主要包括:<br><br>
+      1. 运维系统搭建及维护，包括运维监控系统、日志分析系统、CI/CD系统;<br><br>
+      2. 中间件运维，包括部署、调优、升级、迁移等;<br><br>
+      3. 少量运维开发工作，例如Prometheus采集器开发、自动化运维脚本开发;<br><br>
+      4. Linux操作系统运维;<br><br>
+      5. 数据库运维;<br><br>
+      </p>
+
+      <p>
+      我喜欢整理和记录，这也成为我喜欢并选择从事这份工作的原因。看到应用日志统一格式命名、归档，并根据固定的规则轮转，我感觉十分舒适。在日常的工作中我遇到过大大小小的问题，小到调试两台服务器联通性，大到生产库数据丢失后恢复数据.处理这些问题的过程十分有意思，从毫无头绪，到拟出可行方案，再到调试，最后形成一系列的命令及时序，是一个将混乱的事务整理得井井有条的过程。每次遇到这些大大小小的问题，我都以文档的形式记录了下来存放在这里，一方面作为记录，方便自己温故而知新，另一方面拿出来作为大家闲时消磨时间的内容，内心希望能从各位高手那里偷学到更多的知识和经验，提高自身水平。</p>
+<h1 id="stylesheets">工作日志</h1> <dl>
+	      <dt><a href="./doc/article-1.pdf">《一次ES集群崩溃及恢复过程》</a></dt>
+	      <dd>一次es占用内存空间过多触发熔断机制导致集群无法响应的过程<dd>
+
+	      <dt><a href="./doc/article-2.pdf">《一次Proemtheus采集器内存占用过高（内存泄漏）问题的排查及解决过程》
+	      </a></dt>
+	      <dd>记录了一次排查Prometheus采集器内存占用过高的过程，并且记录了解决方法</dd>
+
+	      <dt><a href="">《在Windows系统中使用VMWare WorkStation向互联网用户供服务》</a></dt>
+	      <dd>如何在Windows上使用VMWare互联网用户提供服务?<br >我的方法是在一台低性能的云主机上利用OpenVPN + Nginx将Windows VMWare中运行的服务暴露到互联网上...</dd>
+
+	      <dd> <a href="index.html">更多...</a></dd>
+      </dl>
+
+      <h1 id="accessibility">变更记录</h1>
+      <p>2024.07.23 完成雏形</p>
+      <p>2024.08.04 更新了两篇文章</p>
+      <p>2024.08.18 集成一套Grafana+Prometheus监控系统</p>
+
+      </div> 
+    <!-- ##### Footer ##### -->
+
+    <div id="footer">
+      <div class="doNotPrint">
+        <a href="./index.html">Email:1546274931@qq.com</a> |
+        <a href="./index.html">Phone:+8615071005127</a> |
+        <a href="./index.html">WeChat:15071005127</a> |
+        <a href="./index.html">QQ:1546274931</a> 
+        <br />
+        <br />
+      <div>
+        Copyright &copy; 2024 |
+        Modified on 2024-07-28 by
+          <a href="https://mail.qq.com" title="Email the author">Ming</a>
+      </div>
+    </div>
+  </body>
+</html>
