@@ -1,0 +1,31 @@
+li,ul {
+	margin-bottom: 10px;
+	margin-top: 10px;
+}
+.zhfont {
+	#font-family: "lucida grande", "lucida sans unicode", lucida, helvetica, "Hiragino Sans GB", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+	font-family: "楷体", "楷体_GB2312";
+	font-size: 20;
+	#font-family: 'SimSun';
+	#font-family: 'STKaiti';
+	#font-family: 'Microsoft YaHei';
+}
+
+.zhfont-bold {
+	#font-family: "lucida grande", "lucida sans unicode", lucida, helvetica, "Hiragino Sans GB", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+	font-family: "楷体", "楷体_GB2312";
+	font-weight: bold;
+	font-size: 20;
+	#font-family: 'SimSun';
+	#font-family: 'STKaiti';
+	#font-family: 'Microsoft YaHei';
+}
+
+.enfont {
+	font-family:  sans-serif;
+	#font-family: "楷体", "楷体_GB2312";
+	font-size: 18px;
+	#font-family: 'SimSun';
+	#font-family: 'STKaiti';
+	#font-family: 'Microsoft YaHei';
+}
