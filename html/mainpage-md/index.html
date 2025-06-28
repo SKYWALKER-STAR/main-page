@@ -14,41 +14,68 @@
   <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
   <style>
     body {
-      background: #18181b !important;
-      color: #e3e9f3;
+      background: url('./images/background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #23272f;
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
+      font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
     }
-    #particles-js {
-      position: fixed;
-      top: 0; left: 0; width: 100vw; height: 100vh;
-      z-index: 0;
-      pointer-events: none;
-    }
+    #particles-js { display: none; }
     .main-container, .card, .profile-card {
-      background: rgba(36, 39, 48, 0.92) !important;
-      color: #e3e9f3 !important;
+      background: rgba(255,255,255,0.92) !important;
+      color: #23272f !important;
       border-radius: 18px;
-      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.10);
+      border: 1.5px solid #e3e9f3;
+      animation: none;
     }
     .navbar {
-      background: rgba(24,24,27,0.85) !important;
-      color: #e3e9f3;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      background: rgba(255,255,255,0.85) !important;
+      color: #23272f;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-bottom: 2px solid #e3e9f3;
       backdrop-filter: blur(6px);
     }
     .navbar a {
-      color: #e3e9f3;
-      transition: background 0.2s, color 0.2s;
+      color: #23272f;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      border-radius: 6px;
+      padding: 8px 16px;
     }
     .navbar a:hover, .navbar a:focus {
-      background: #1a73e8;
-      color: #fff;
+      background: linear-gradient(90deg, #e0e7ef 0%, #b6e0fe 100%);
+      color: #1a73e8;
+      box-shadow: 0 0 8px #b6e0fe, 0 0 16px #e0e7ef;
     }
-    a { color: #7dd3fc; }
-    a:hover { color: #38bdf8; }
-    h1, h2 { color: #fff; }
+    a { color: #1a73e8; }
+    a:hover { color: #ffb347; }
+    h1, h2 { color: #23272f; text-shadow: none; }
+    .profile-card img.avatar {
+      border: 2.5px solid #b6e0fe;
+      box-shadow: 0 0 8px #e0e7ef, 0 0 4px #b6e0fe;
+    }
+    .section.card, .profile-card.card {
+      margin-bottom: 32px;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .section.card:hover, .profile-card.card:hover {
+      box-shadow: 0 8px 32px 0 #b6e0fe, 0 0 24px #e0e7ef;
+      transform: translateY(-4px) scale(1.01);
+    }
+    .footer {
+      color: #888;
+      text-shadow: none;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      background: #e3e9f3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #b6e0fe, #e0e7ef);
+      border-radius: 8px;
+    }
   </style>
 </head>
 <body style="background: #18181b;">
