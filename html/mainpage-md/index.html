@@ -105,6 +105,7 @@
   <div class="main-container">
     <!-- 个人简介卡片 -->
     <section id="about" class="profile-card card">
+      <div class="block-particles"></div>
       <img src="./images/X-wing-6.jpg" alt="avatar" class="avatar" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin-bottom:12px;">
       <h1 style="margin-bottom: 4px;">Mialo Welcome You</h1>
       <p class="enfont" style="font-size: 12px; margin-bottom: 8px;">Ming is a Linux Operator</p>
@@ -113,6 +114,7 @@
     </section>
 
     <div class="section card" id="work">
+      <div class="block-particles"></div>
       <h2 class="zhfont">工作记录:</h2>
       <ul>
         <li class="zhfont"><a href="./pdf/CSP-exporter-OOM-2024-08-04.pdf">记一次 <span class="enfont"> Prometheus CSP</span> 采集器 <span class="enfont">OOM</span> 排查过程 (PDF)</a></li>
@@ -130,6 +132,7 @@
     </div>
 
     <div class="section card" id="resources">
+      <div class="block-particles"></div>
       <h2 class="zhfont">实用资源:</h2>
       <ul>
         <li class="zhfont"><a class="enfont" href="http://8.134.95.226:3443/grafana">Grafana</a> 展示了一些常用组件监控面板,目前支持Prometheus数据源</li>
@@ -155,6 +158,7 @@
     </div>
 
     <div class="section card" id="download">
+      <div class="block-particles"></div>
       <h2 class="zhfont" style="font-weight:bold;">下载区</h2>
       <div id="download-list">
         <ul>
@@ -172,6 +176,7 @@
     </div>
 
     <div class="section card" id="links">
+      <div class="block-particles"></div>
       <h2 class="zhfont" style="font-weight:bold;">相关站点</h2>
       <ul>
         <li class="enfont"><a class="enfont" href="https://github.com/SKYWALKER-STAR">Github:</a> SKYWALKER-START</li>
@@ -180,6 +185,7 @@
     </div>
 
     <div class="section card" id="badges">
+      <div class="block-particles"></div>
       <h2 class="zhfont" style="font-weight:bold;">电子勋章</h2>
       <ul style="display: flex; gap: 24px; flex-wrap: wrap; list-style: none; padding-left: 0;">
         <li style="list-style: none;"><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="89620d8e-7487-4759-a474-28c00508e994" data-share-badge-host="https://www.credly.com"></div></li>
@@ -220,6 +226,26 @@
       },
       retina_detect: true
     });
+    // 为每个区块初始化粒子效果
+    function createBlockParticles(container) {
+      const id = 'block-particles-' + Math.random().toString(36).slice(2,10);
+      container.id = id;
+      window.particlesJS && particlesJS(id, {
+        particles: {
+          number: { value: 18, density: { enable: true, value_area: 200 } },
+          color: { value: '#38bdf8' },
+          shape: { type: 'circle' },
+          opacity: { value: 0.35, random: true },
+          size: { value: 2, random: true },
+          line_linked: { enable: true, distance: 60, color: '#38bdf8', opacity: 0.18, width: 0.7 },
+          move: { enable: true, speed: 0.5, direction: 'none', random: false, straight: false, out_mode: 'out', bounce: false }
+        },
+        interactivity: { detect_on: 'canvas', events: {}, modes: {} },
+        retina_detect: true
+      });
+    }
+    document.querySelectorAll('.block-particles').forEach(createBlockParticles);
+
     // 下载区分页脚本
 const downloadItems = [
   { html: '<li class="zhfont"><a class="enfont" href="dotemacs.txt">nginx-deploy.sh</a> - nginx一键部署脚本</li>' },

@@ -59,6 +59,23 @@ ul ul, li ul {
   box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 
+/* 区块内线性粒子背景样式 */
+.section.card, .profile-card.card {
+  position: relative;
+  overflow: hidden;
+}
+.section.card .block-particles, .profile-card.card .block-particles {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.7;
+}
+.section.card > *, .profile-card.card > * {
+  position: relative;
+  z-index: 2;
+}
+
 a {
   color: #1a73e8;
   text-decoration: none;
