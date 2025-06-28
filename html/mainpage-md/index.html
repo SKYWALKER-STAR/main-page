@@ -14,7 +14,7 @@
   <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
   <style>
     body {
-      background: url('./images/background.jpg') no-repeat center center fixed;
+      background: url('./images/background2.jpg') no-repeat center center fixed;
       background-size: cover;
       color: #23272f;
       min-height: 100vh;
@@ -24,19 +24,21 @@
     }
     #particles-js { display: none; }
     .main-container, .card, .profile-card {
-      background: rgba(255,255,255,0.92) !important;
+      background: rgba(255,255,255,0.75) !important;
       color: #23272f !important;
       border-radius: 18px;
-      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.10);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
       border: 1.5px solid #e3e9f3;
       animation: none;
+      backdrop-filter: blur(8px) saturate(1.2);
+      /* 轻微磨砂玻璃效果，提升与背景融合度 */
     }
     .navbar {
-      background: rgba(255,255,255,0.85) !important;
+      background: rgba(255,255,255,0.60) !important;
       color: #23272f;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
       border-bottom: 2px solid #e3e9f3;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px) saturate(1.2);
     }
     .navbar a {
       color: #23272f;
@@ -45,28 +47,33 @@
       padding: 8px 16px;
     }
     .navbar a:hover, .navbar a:focus {
-      background: linear-gradient(90deg, #e0e7ef 0%, #b6e0fe 100%);
+      background: rgba(182,224,254,0.5);
       color: #1a73e8;
       box-shadow: 0 0 8px #b6e0fe, 0 0 16px #e0e7ef;
     }
     a { color: #1a73e8; }
     a:hover { color: #ffb347; }
-    h1, h2 { color: #23272f; text-shadow: none; }
+    h1, h2 { color: #23272f; text-shadow: 0 2px 8px rgba(255,255,255,0.3); }
     .profile-card img.avatar {
       border: 2.5px solid #b6e0fe;
       box-shadow: 0 0 8px #e0e7ef, 0 0 4px #b6e0fe;
     }
     .section.card, .profile-card.card {
       margin-bottom: 32px;
-      transition: box-shadow 0.3s, transform 0.3s;
+      transition: box-shadow 0.3s, transform 0.3s, background 0.3s;
     }
     .section.card:hover, .profile-card.card:hover {
       box-shadow: 0 8px 32px 0 #b6e0fe, 0 0 24px #e0e7ef;
+      background: rgba(255,255,255,0.88) !important;
       transform: translateY(-4px) scale(1.01);
     }
     .footer {
       color: #888;
       text-shadow: none;
+      background: rgba(255,255,255,0.5);
+      border-radius: 0 0 18px 18px;
+      padding-bottom: 12px;
+      margin-bottom: 0;
     }
     ::-webkit-scrollbar {
       width: 8px;
