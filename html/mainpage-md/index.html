@@ -156,11 +156,19 @@
 
     <div class="section card" id="download">
       <h2 class="zhfont" style="font-weight:bold;">下载区</h2>
-      <ul>
-        <li class="zhfont"><a class="enfont" href="dotemacs.txt">nginx-deploy.sh</a> - nginx一键部署脚本</li>
-        <li class="zhfont"><a class="enfont" href="dotemacs.txt">nginx.conf</a> - nginx配置文件样例</li>
-        <li class="zhfont"><a class="enfont" href="dotemacs.txt">my.cnf</a> - mysql配置文件样例</li>
-      </ul>
+      <div id="download-list">
+        <ul>
+          <li class="zhfont"><a class="enfont" href="dotemacs.txt">nginx-deploy.sh</a> - nginx一键部署脚本</li>
+          <li class="zhfont"><a class="enfont" href="dotemacs.txt">nginx.conf</a> - nginx配置文件样例</li>
+          <li class="zhfont"><a class="enfont" href="dotemacs.txt">my.cnf</a> - mysql配置文件样例</li>
+          <!-- 更多下载项可在此添加 -->
+        </ul>
+      </div>
+      <div class="pagination" id="download-pagination" style="display:flex;gap:8px;justify-content:center;margin-top:12px;">
+        <button onclick="changeDownloadPage(-1)" id="download-prev" disabled>上一页</button>
+        <span id="download-page-info">1 / 1</span>
+        <button onclick="changeDownloadPage(1)" id="download-next" disabled>下一页</button>
+      </div>
     </div>
 
     <div class="section card" id="links">
@@ -212,6 +220,29 @@
       },
       retina_detect: true
     });
+    // 下载区分页脚本
+const downloadItems = [
+  { html: '<li class="zhfont"><a class="enfont" href="dotemacs.txt">nginx-deploy.sh</a> - nginx一键部署脚本</li>' },
+  { html: '<li class="zhfont"><a class="enfont" href="dotemacs.txt">nginx.conf</a> - nginx配置文件样例</li>' },
+  { html: '<li class="zhfont"><a class="enfont" href="dotemacs.txt">my.cnf</a> - mysql配置文件样例</li>' },
+  // 可继续添加更多项
+];
+const pageSize = 2;
+let downloadPage = 1;
+function renderDownloadPage() {
+  const start = (downloadPage-1)*pageSize;
+  const end = start+pageSize;
+  document.querySelector('#download-list ul').innerHTML = downloadItems.slice(start,end).map(i=>i.html).join('');
+  document.getElementById('download-page-info').textContent = `${downloadPage} / ${Math.ceil(downloadItems.length/pageSize)}`;
+  document.getElementById('download-prev').disabled = downloadPage===1;
+  document.getElementById('download-next').disabled = downloadPage===Math.ceil(downloadItems.length/pageSize);
+}
+function changeDownloadPage(delta) {
+  const maxPage = Math.ceil(downloadItems.length/pageSize);
+  downloadPage = Math.min(maxPage,Math.max(1,downloadPage+delta));
+  renderDownloadPage();
+}
+renderDownloadPage();
   </script>
 </body>
 </html>
