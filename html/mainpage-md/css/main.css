@@ -1,31 +1,126 @@
-li,ul {
-	margin-bottom: 10px;
-	margin-top: 10px;
-}
-.zhfont {
-	#font-family: "lucida grande", "lucida sans unicode", lucida, helvetica, "Hiragino Sans GB", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
-	font-family: "楷体", "楷体_GB2312";
-	font-size: 20;
-	#font-family: 'SimSun';
-	#font-family: 'STKaiti';
-	#font-family: 'Microsoft YaHei';
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', Arial, sans-serif;
+  background: linear-gradient(135deg, #f8fafc 0%, #e3e9f3 100%);
+  color: #222;
+  min-height: 100vh;
 }
 
-.zhfont-bold {
-	#font-family: "lucida grande", "lucida sans unicode", lucida, helvetica, "Hiragino Sans GB", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
-	font-family: "楷体", "楷体_GB2312";
-	font-weight: bold;
-	font-size: 20;
-	#font-family: 'SimSun';
-	#font-family: 'STKaiti';
-	#font-family: 'Microsoft YaHei';
+.main-container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: rgba(255,255,255,0.98);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.10);
+  padding: 40px 32px 32px 32px;
+}
+
+h1, h2 {
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-top: 32px;
+}
+
+ul, li {
+  list-style: disc inside;
+  padding-left: 1.5em;
+  margin: 0 0 0.5em 0;
+}
+
+ul ul, li ul {
+  list-style-type: circle;
+  padding-left: 2.5em;
+  margin-bottom: 0.5em;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.card {
+  background: #f6f8fa;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+a {
+  color: #1a73e8;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover {
+  color: #ffb347;
+  text-decoration: underline;
 }
 
 .enfont {
-	font-family:  sans-serif;
-	#font-family: "楷体", "楷体_GB2312";
-	font-size: 18px;
-	#font-family: 'SimSun';
-	#font-family: 'STKaiti';
-	#font-family: 'Microsoft YaHei';
+  font-family: 'Roboto', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 2.1;
+}
+
+.zhfont {
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Roboto', Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 2.1;
+}
+
+.button {
+  display: inline-block;
+  background: linear-gradient(90deg, #1a73e8 0%, #ffb347 100%);
+  color: #fff;
+  padding: 8px 22px;
+  border-radius: 24px;
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 8px 0;
+  box-shadow: 0 2px 8px rgba(31,115,232,0.10);
+  transition: background 0.2s, color 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.button:hover {
+  background: linear-gradient(90deg, #ffb347 0%, #1a73e8 100%);
+  color: #fff;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e3e9f3;
+  margin: 32px 0;
+}
+
+.footer {
+  text-align: center;
+  color: #888;
+  font-size: 0.95rem;
+  margin-top: 32px;
+}
+
+@media (max-width: 600px) {
+  .main-container {
+    padding: 16px 4px;
+  }
+  h1 {
+    font-size: 1.5rem;
+  }
+  h2 {
+    font-size: 1.1rem;
+  }
 }

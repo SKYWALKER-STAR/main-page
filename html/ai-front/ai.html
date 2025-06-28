@@ -1,0 +1,219 @@
+以下是前端页面的源码：
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>现代前端设计趋势</title>
+    <script src="https://cdn.tailwindcss.com/3.3.3"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            transition: all 0.3s ease;
+        }
+        
+        .dark body {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-5px);
+        }
+        
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        
+        .blob {
+            position: absolute;
+            filter: blur(60px);
+            opacity: 0.3;
+            border-radius: 50%;
+            z-index: -1;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        #three-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 3D背景元素 -->
+    <div id="three-container"></div>
+    
+    <!-- 彩色斑点背景 -->
+    <div class="blob w-96 h-96 top-0 left-0 bg-gradient-to-r from-indigo-500 to-purple-500"></div>
+    <div class="blob w-80 h-80 bottom-0 right-0 bg-gradient-to-r from-blue-500 to-teal-500"></div>
+    
+    <!-- 导航栏 -->
+    <nav class="glass-card sticky top-0 z-50 p-4">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="text-xl font-bold">
+                <span class="bg-gradient-to-r from-indigo-600 to-purple-600 gradient-text">Modern UI</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-6">
+                <a href="#trends" class="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400 transition-colors">设计趋势</a>
+                <a href="#examples" class="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400 transition-colors">示例展示</a>
+                <a href="#technologies" class="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400 transition-colors">技术实现</a>
+                
+                <!-- 暗黑模式切换按钮 -->
+                <button id="theme-toggle" class="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400 transition-colors">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+            </div>
+            
+            <button class="md:hidden text-gray-600 dark:text-gray-300 focus:outline-none" id="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 p-4 glass-card rounded-lg">
+            <div class="flex flex-col space-y-3">
+                <a href="#trends" class="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400 transition-colors">设计趋势</a>
+                <a href="#examples" class="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400 transition-colors">示例展示</a>
+                <a href="#technologies" class="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400 transition-colors">技术实现</a>
+                <button id="mobile-theme-toggle" class="text-left text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400 transition-colors">
+                    <i class="fas fa-moon dark:hidden mr-2"></i>
+                    <i class="fas fa-sun hidden dark:block mr-2"></i>
+                    切换主题
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- 标题区 -->
+        <section class="text-center mb-20">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 gradient-text">现代前端设计趋势</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                探索响应式设计、极简主义与情感化设计的融合，以及3D元素与沉浸式界面的视觉体验
+            </p>
+        </section>
+        
+        <!-- 设计趋势部分 -->
+        <section id="trends" class="mb-20">
+            <h2 class="text-3xl font-bold mb-8 flex items-center">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center text-white mr-4">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                当前设计趋势
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 响应式设计卡片 -->
+                <div class="glass-card p-6 rounded-xl hover-scale">
+                    <div class="w-16 h-16 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center text-indigo-600 dark:text-indigo-300 mb-4">
+                        <i class="fas fa-mobile-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">响应式与自适应设计</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        确保在各种设备上提供一致的用户体验，从桌面到移动设备无缝过渡。
+                    </p>
+                </div>
+                
+                <!-- 极简主义卡片 -->
+                <div class="glass-card p-6 rounded-xl hover-scale">
+                    <div class="w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-300 mb-4">
+                        <i class="fas fa-minus text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">极简主义与情感化设计</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        简化界面元素的同时，通过微交互和动画增强情感连接。
+                    </p>
+                </div>
+                
+                <!-- 3D元素卡片 -->
+                <div class="glass-card p-6 rounded-xl hover-scale">
+                    <div class="w-16 h-16 rounded-full bg-purple-100 dark:bg-purple-900 flex items-center justify-center text-purple-600 dark:text-purple-300 mb-4">
+                        <i class="fas fa-cube text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">3D元素与沉浸式界面</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        利用WebGL和Three.js创建引人入胜的3D视觉效果，提升用户体验。
+                    </p>
+                </div>
+                
+                <!-- 暗黑模式卡片 -->
+                <div class="glass-card p-6 rounded-xl hover-scale">
+                    <div class="w-16 h-16 rounded-full bg-pink-100 dark:bg-pink-900 flex items-center justify-center text-pink-600 dark:text-pink-300 mb-4">
+                        <i class="fas fa-moon text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">暗黑模式的细腻化</h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        不仅仅是颜色反转，而是精心设计的暗色主题，减少眼睛疲劳。
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 示例展示部分 -->
+        <section id="examples" class="mb-20">
+            <h2 class="text-3xl font-bold mb-8 flex items-center">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-teal-500 flex items-center justify-center text-white mr-4">
+                    <i class="fas fa-images"></i>
+                </div>
+                设计示例展示
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 玻璃拟态设计示例 -->
+                <div class="glass-card p-6 rounded-xl hover-scale">
+                    <div class="relative h-64 rounded-lg overflow-hidden mb-4">
+                        <img src="https://s.coze.cn/image/k5_MOp5cCj8/" alt="玻璃拟态设计示例" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">玻璃拟态设计</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                        半透明效果与模糊背景的结合，创造深度感和现代美学。
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-300 rounded-full text-sm">半透明</span>
+                        <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 rounded-full text-sm">模糊效果</span>
+                        <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-300 rounded-full text-sm">深度感</span>
+                    </div>
+                </div>
+               ...(已截断，完整结果共 25756 个字符)
