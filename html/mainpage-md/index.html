@@ -11,27 +11,31 @@
   <link rel="stylesheet" type="text/css" href="./css/dynamic-git.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"><!-- Font Awesome icon CDN -->
   <!-- particles.js 动态背景 -->
-  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="./js/particles.min.js"></script>
   <style>
     body {
-      background: url('./images/background2.jpg') no-repeat center center fixed;
-      background-size: cover;
+      background: linear-gradient(135deg, #f8fafc 0%, #e3e9f3 100%) !important;
       color: #23272f;
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
       font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
     }
-    #particles-js { display: none; }
+    #particles-js {
+      display: block;
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
     .main-container, .card, .profile-card {
-      background: rgba(255,255,255,0.75) !important;
+      background: rgba(255,255,255,0.85) !important;
       color: #23272f !important;
       border-radius: 18px;
       box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
       border: 1.5px solid #e3e9f3;
       animation: none;
       backdrop-filter: blur(8px) saturate(1.2);
-      /* 轻微磨砂玻璃效果，提升与背景融合度 */
     }
     .navbar {
       background: rgba(255,255,255,0.60) !important;
@@ -64,7 +68,7 @@
     }
     .section.card:hover, .profile-card.card:hover {
       box-shadow: 0 8px 32px 0 #b6e0fe, 0 0 24px #e0e7ef;
-      background: rgba(255,255,255,0.88) !important;
+      background: rgba(255,255,255,0.95) !important;
       transform: translateY(-4px) scale(1.01);
     }
     .footer {
