@@ -33,10 +33,17 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: stretch;
+      justify-content: center;
       backdrop-filter: blur(8px) saturate(1.2);
       position: relative;
       z-index: 2;
+    }
+    .login-container > * {
+      align-self: center;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
     }
     .login-container h2 {
       color: #23272f;
@@ -51,10 +58,12 @@
       display: flex;
       flex-direction: column;
       gap: 18px;
+      align-items: stretch;
     }
     .login-container input[type="text"],
     .login-container input[type="password"] {
       width: 100%;
+      box-sizing: border-box;
       padding: 10px 14px;
       border-radius: 8px;
       border: 1.5px solid #e3e9f3;
@@ -71,6 +80,7 @@
       box-shadow: 0 0 8px #b6e0fe;
     }
     .login-container button {
+      width: 100%;
       background: linear-gradient(90deg, #b6e0fe 0%, #38bdf8 100%);
       color: #23272f;
       border: none;
@@ -104,6 +114,7 @@
       margin-bottom: 16px;
       border: 2.5px solid #b6e0fe;
       box-shadow: 0 0 8px #e0e7ef, 0 0 4px #b6e0fe;
+      align-self: center;
     }
     @media (max-width: 600px) {
       .login-container {
