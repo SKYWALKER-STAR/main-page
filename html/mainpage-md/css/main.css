@@ -1,4 +1,4 @@
-  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
 
 body {
   margin: 0;
@@ -113,6 +113,38 @@ hr {
   margin-top: 32px;
 }
 
+/* 导航栏样式 */
+.navbar {
+  background: #222;
+  padding: 0 0 0 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  height: 48px;
+}
+.navbar li {
+  display: inline-block;
+}
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+  display: block;
+}
+.navbar a:hover, .navbar a:focus {
+  background: #fff;
+  color: #222;
+}
+
 @media (max-width: 600px) {
   .main-container {
     padding: 16px 4px;
@@ -122,5 +154,14 @@ hr {
   }
   h2 {
     font-size: 1.1rem;
+  }
+  .navbar ul {
+    gap: 8px;
+    height: auto;
+    flex-wrap: wrap;
+  }
+  .navbar a {
+    font-size: 14px;
+    padding: 6px 8px;
   }
 }
