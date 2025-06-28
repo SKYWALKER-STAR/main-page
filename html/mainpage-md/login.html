@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 - Mialo</title>
+  <link rel="stylesheet" type="text/css" href="./css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      background: url('./images/background2.jpg') center center/cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+    }
+    .login-container {
+      background: rgba(255,255,255,0.85);
+      border-radius: 18px;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.10);
+      padding: 40px 32px 32px 32px;
+      max-width: 350px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      backdrop-filter: blur(8px) saturate(1.2);
+      position: relative;
+      z-index: 2;
+    }
+    .login-container h2 {
+      color: #23272f;
+      margin-bottom: 24px;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px rgba(255,255,255,0.3);
+    }
+    .login-container form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .login-container input[type="text"],
+    .login-container input[type="password"] {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #e3e9f3;
+      background: rgba(255,255,255,0.95);
+      font-size: 1rem;
+      color: #23272f;
+      box-shadow: 0 2px 8px rgba(182,224,254,0.08);
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .login-container input[type="text"]:focus,
+    .login-container input[type="password"]:focus {
+      border: 1.5px solid #38bdf8;
+      box-shadow: 0 0 8px #b6e0fe;
+    }
+    .login-container button {
+      background: linear-gradient(90deg, #b6e0fe 0%, #38bdf8 100%);
+      color: #23272f;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(182,224,254,0.18);
+      padding: 10px 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+      outline: none;
+      margin-top: 8px;
+    }
+    .login-container button:hover {
+      background: linear-gradient(90deg, #38bdf8 0%, #b6e0fe 100%);
+      color: #1a73e8;
+      box-shadow: 0 0 12px #b6e0fe, 0 0 24px #e0e7ef;
+      transform: translateY(-2px) scale(1.04);
+    }
+    .login-container .login-footer {
+      margin-top: 18px;
+      color: #888;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .login-container .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 16px;
+      border: 2.5px solid #b6e0fe;
+      box-shadow: 0 0 8px #e0e7ef, 0 0 4px #b6e0fe;
+    }
+    @media (max-width: 600px) {
+      .login-container {
+        padding: 18px 4px;
+        max-width: 98vw;
+      }
+      .login-container h2 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <img src="./images/X-wing-6.jpg" alt="avatar" class="avatar">
+    <h2>登录 Mialo</h2>
+    <form>
+      <input type="text" placeholder="用户名" required autocomplete="username">
+      <input type="password" placeholder="密码" required autocomplete="current-password">
+      <button type="submit"><i class="fa fa-sign-in-alt"></i> 登录</button>
+    </form>
+    <div class="login-footer">
+      <span>还没有账号？请联系管理员</span>
+    </div>
+  </div>
+</body>
+</html>
