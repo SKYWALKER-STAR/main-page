@@ -147,6 +147,55 @@ hr {
   color: #fff;
 }
 
+/* 分页按钮美化 */
+.pagination {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 16px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px 0 rgba(31, 38, 135, 0.06);
+  padding: 8px 20px;
+  backdrop-filter: blur(6px) saturate(1.1);
+}
+.pagination button {
+  background: linear-gradient(90deg, #b6e0fe 0%, #e0e7ef 100%);
+  color: #23272f;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(182,224,254,0.18);
+  padding: 6px 18px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+  outline: none;
+}
+.pagination button:disabled {
+  background: #e3e9f3;
+  color: #b6bfc9;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.pagination button:hover:not(:disabled),
+.pagination button:focus:not(:disabled) {
+  background: linear-gradient(90deg, #38bdf8 0%, #b6e0fe 100%);
+  color: #1a73e8;
+  box-shadow: 0 0 12px #b6e0fe, 0 0 24px #e0e7ef;
+  transform: translateY(-2px) scale(1.04);
+}
+.pagination #download-page-info {
+  font-size: 15px;
+  color: #23272f;
+  background: rgba(255,255,255,0.6);
+  border-radius: 6px;
+  padding: 4px 12px;
+  box-shadow: 0 1px 4px rgba(182,224,254,0.10);
+  margin: 0 2px;
+}
+
 @media (max-width: 600px) {
   .main-container {
     padding: 16px 4px;
