@@ -17,6 +17,13 @@
       justify-content: center;
       font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
     }
+    .login-outer {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     .login-container {
       background: rgba(255,255,255,0.85);
       border-radius: 18px;
@@ -110,16 +117,18 @@
   </style>
 </head>
 <body>
-  <div class="login-container">
-    <img src="./images/X-wing-6.jpg" alt="avatar" class="avatar">
-    <h2>登录 Mialo</h2>
-    <form>
-      <input type="text" placeholder="用户名" required autocomplete="username">
-      <input type="password" placeholder="密码" required autocomplete="current-password">
-      <button type="submit"><i class="fa fa-sign-in-alt"></i> 登录</button>
-    </form>
-    <div class="login-footer">
-      <span>还没有账号？请联系管理员</span>
+  <div class="login-outer">
+    <div class="login-container">
+      <img src="./images/X-wing-6.jpg" alt="avatar" class="avatar">
+      <h2>登录 Mialo</h2>
+      <form>
+        <input type="text" placeholder="用户名" required autocomplete="username">
+        <input type="password" placeholder="密码" required autocomplete="current-password">
+        <button type="submit"><i class="fa fa-sign-in-alt"></i> 登录</button>
+      </form>
+      <div class="login-footer">
+        <span>还没有账号？请联系管理员</span>
+      </div>
     </div>
   </div>
 </body>
