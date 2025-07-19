@@ -71,15 +71,33 @@ const HarborRepoList = () => {
             repos.map(repo => (
               <Col key={repo.project_id} xs={24} sm={12} md={8} lg={6}>
                 <Card
-                  title={repo.name}
-                  bordered
-                  style={{ minHeight: 180, borderRadius: 10, background: '#fff', boxShadow: '0 2px 8px #f0f1f2', cursor: 'pointer' }}
+                  title={<span style={{ fontWeight: 600, fontSize: 18, color: '#2b3a55' }}>{repo.name}</span>}
+                  bordered={false}
+                  style={{
+                    minHeight: 200,
+                    borderRadius: 16,
+                    background: 'linear-gradient(135deg, #e0e7ff 0%, #f0f4ff 100%)',
+                    boxShadow: '0 4px 16px #e0e7ff',
+                    cursor: 'pointer',
+                    transition: 'box-shadow 0.2s',
+                  }}
+                  bodyStyle={{ padding: 20 }}
+                  hoverable
                   onClick={() => fetchProjectRepos(repo.name)}
                 >
-                  <p>公开: {repo.public ? '是' : '否'}</p>
-                  <p>创建时间: {repo.creation_time}</p>
-                  <p>ID: {repo.project_id}</p>
-                  <div style={{ color: '#1890ff', marginTop: 8 }}>点击卡片查看镜像</div>
+                  <div style={{ marginBottom: 8, color: '#555', fontSize: 15 }}>
+                    <span style={{ display: 'inline-block', minWidth: 60 }}>公开:</span>
+                    <span style={{ color: repo.public ? '#52c41a' : '#faad14', fontWeight: 500 }}>{repo.public ? '是' : '否'}</span>
+                  </div>
+                  <div style={{ marginBottom: 8, color: '#555', fontSize: 15 }}>
+                    <span style={{ display: 'inline-block', minWidth: 60 }}>创建时间:</span>
+                    <span>{repo.creation_time}</span>
+                  </div>
+                  <div style={{ marginBottom: 8, color: '#888', fontSize: 13 }}>
+                    <span style={{ display: 'inline-block', minWidth: 60 }}>ID:</span>
+                    <span>{repo.project_id}</span>
+                  </div>
+                  <div style={{ color: '#1890ff', marginTop: 12, fontWeight: 500, fontSize: 15 }}>点击卡片查看镜像</div>
                 </Card>
               </Col>
             ))
@@ -99,11 +117,23 @@ const HarborRepoList = () => {
                 images.map(image => (
                   <Col key={image.id || image.name} xs={24} sm={12} md={8} lg={6}>
                     <Card
-                      title={image.name}
-                      bordered
-                      style={{ minHeight: 120, borderRadius: 10, background: '#fafafa', boxShadow: '0 1px 4px #f0f1f2' }}
+                      title={<span style={{ fontWeight: 600, fontSize: 16, color: '#1d3557' }}>{image.name}</span>}
+                      bordered={false}
+                      style={{
+                        minHeight: 120,
+                        borderRadius: 14,
+                        background: 'linear-gradient(135deg, #f8fafc 0%, #e0f7fa 100%)',
+                        boxShadow: '0 2px 8px #e0f7fa',
+                        marginBottom: 8,
+                        transition: 'box-shadow 0.2s',
+                      }}
+                      bodyStyle={{ padding: 18 }}
+                      hoverable
                     >
-                      <p>Pull命令: <br /><span style={{ fontSize: 13, color: '#555' }}>docker pull {image.name}</span></p>
+                      <div style={{ color: '#888', fontSize: 13, marginBottom: 8 }}>镜像仓库</div>
+                      <div style={{ background: '#f6ffed', borderRadius: 6, padding: '8px 10px', fontSize: 13, color: '#222', wordBreak: 'break-all', marginBottom: 6 }}>
+                        <span style={{ color: '#52c41a', fontWeight: 500 }}>docker pull</span> <span style={{ color: '#1d3557' }}>{image.name}</span>
+                      </div>
                     </Card>
                   </Col>
                 ))
