@@ -136,10 +136,38 @@ const HarborRepoList = () => {
                         hoverable
                       >
                         <div style={{ color: '#888', fontSize: 13, marginBottom: 8 }}>镜像</div>
-                        <div style={{ background: '#f6ffed', borderRadius: 6, padding: '8px 10px', fontSize: 13, color: '#222', wordBreak: 'break-all', marginBottom: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <div style={{
+                          background: '#f6ffed',
+                          borderRadius: 6,
+                          padding: '8px 10px',
+                          fontSize: 13,
+                          color: '#222',
+                          marginBottom: 10,
+                          display: 'flex',
+                          alignItems: 'center',
+                          whiteSpace: 'nowrap',
+                          overflow: 'auto',
+                        }}>
                           <span style={{ color: '#52c41a', fontWeight: 500 }}>docker pull</span>
-                          <span style={{ color: '#1d3557', marginLeft: 6, flex: 1 }}>{pullCmd.replace('docker pull ', '')}</span>
-                          <CopyOutlined style={{ color: '#1890ff', fontSize: 18, marginLeft: 12, cursor: 'pointer' }} onClick={e => { e.stopPropagation(); navigator.clipboard.writeText(pullCmd); message.success('已复制'); }} />
+                          <span style={{ color: '#1d3557', marginLeft: 6, flex: 1, whiteSpace: 'nowrap', overflow: 'auto' }}>{pullCmd.replace('docker pull ', '')}</span>
+                          <span
+                            style={{
+                              marginLeft: 12,
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              cursor: 'pointer',
+                              transition: 'transform 0.15s',
+                            }}
+                            onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.2)'}
+                            onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+                            onClick={e => {
+                              e.stopPropagation();
+                              navigator.clipboard.writeText(pullCmd);
+                              message.success('已经复制成功');
+                            }}
+                          >
+                            <CopyOutlined style={{ color: '#1890ff', fontSize: 18 }} />
+                          </span>
                         </div>
                         <ul style={{ fontSize: 13, color: '#555', margin: 0, paddingLeft: 18, listStyle: 'disc' }}>
                           <li>Tag数: {image.artifact_count !== undefined ? image.artifact_count : '--'}</li>
