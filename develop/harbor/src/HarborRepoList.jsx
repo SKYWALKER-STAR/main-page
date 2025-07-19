@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Table, Input, Spin, message } from 'antd';
+import { Card, Row, Col, Input, Spin, message, Empty } from 'antd';
 import axios from 'axios';
 
 const { Search } = Input;
@@ -30,23 +30,37 @@ const HarborRepoList = () => {
     fetchRepos();
   }, []);
 
-  const columns = [
-    { title: '项目名称', dataIndex: 'name', key: 'name' },
-    { title: '公开', dataIndex: 'public', key: 'public', render: val => (val ? '是' : '否') },
-    { title: '创建时间', dataIndex: 'creation_time', key: 'creation_time' },
-  ];
-
   return (
-    <div style={{ padding: 24 }}>
-      <h2>Harbor 仓库列表</h2>
+    <div style={{ padding: 32, maxWidth: 1200, margin: '0 auto' }}>
+      <h2 style={{ marginBottom: 24 }}>Harbor 仓库卡片展示</h2>
       <Search
         placeholder="输入项目名称搜索"
         enterButton="搜索"
         onSearch={val => fetchRepos(val)}
-        style={{ width: 300, marginBottom: 16 }}
+        style={{ width: 320, marginBottom: 32 }}
       />
       <Spin spinning={loading}>
-        <Table rowKey="project_id" columns={columns} dataSource={repos} pagination={{ pageSize: 10 }} />
+        <Row gutter={[24, 24]}>
+          {(!repos || repos.length === 0) && !loading ? (
+            <Col span={24} style={{ textAlign: 'center' }}>
+              <Empty description="暂无数据" />
+            </Col>
+          ) : (
+            repos.map(repo => (
+              <Col key={repo.project_id} xs={24} sm={12} md={8} lg={6}>
+                <Card
+                  title={repo.name}
+                  bordered
+                  style={{ minHeight: 180, borderRadius: 10, background: '#fff', boxShadow: '0 2px 8px #f0f1f2' }}
+                >
+                  <p>公开: {repo.public ? '是' : '否'}</p>
+                  <p>创建时间: {repo.creation_time}</p>
+                  <p>ID: {repo.project_id}</p>
+                </Card>
+              </Col>
+            ))
+          )}
+        </Row>
       </Spin>
     </div>
   );
