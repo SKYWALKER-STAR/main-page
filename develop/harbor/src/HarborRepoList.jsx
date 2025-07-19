@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { CopyOutlined } from '@ant-design/icons';
 import { Card, Row, Col, Input, Spin, message, Empty } from 'antd';
 import axios from 'axios';
 
@@ -114,37 +115,50 @@ const HarborRepoList = () => {
                   <Empty description="暂无镜像仓库" />
                 </Col>
               ) : (
-                images.map(image => (
-                  <Col key={image.id || image.name} xs={24} sm={12} md={8} lg={6}>
-                    <Card
-                      title={<span style={{ fontWeight: 600, fontSize: 16, color: '#1d3557' }}>{image.name}</span>}
-                      bordered={false}
-                      style={{
-                        minHeight: 120,
-                        borderRadius: 14,
-                        background: 'linear-gradient(135deg, #f8fafc 0%, #e0f7fa 100%)',
-                        boxShadow: '0 2px 8px #e0f7fa',
-                        marginBottom: 8,
-                        transition: 'box-shadow 0.2s',
-                      }}
-                      bodyStyle={{ padding: 18 }}
-                      hoverable
-                    >
-                      <div style={{ color: '#888', fontSize: 13, marginBottom: 8 }}>镜像</div>
-                      <div style={{ background: '#f6ffed', borderRadius: 6, padding: '8px 10px', fontSize: 13, color: '#222', wordBreak: 'break-all', marginBottom: 6 }}>
-                        <span style={{ color: '#52c41a', fontWeight: 500 }}>docker pull</span> <span style={{ color: '#1d3557' }}>mingpower.cn:8866/{image.name}</span>
-                      </div>
-                      <div style={{ fontSize: 13, color: '#555', marginBottom: 4 }}>
-                        <span style={{ marginRight: 12 }}>Tag数: {image.artifact_count !== undefined ? image.artifact_count : '--'}</span>
-                        <span style={{ marginRight: 12 }}>Pull次数: {image.pull_count !== undefined ? image.pull_count : '--'}</span>
-                        <span>创建时间: {image.creation_time ? image.creation_time.slice(0, 10) : '--'}</span>
-                      </div>
-                      <div style={{ fontSize: 13, color: '#888' }}>
-                        <span>项目: {image.project_id !== undefined ? image.project_id : '--'}</span>
-                      </div>
-                    </Card>
-                  </Col>
-                ))
+                images.map(image => {
+                  // 取最新tag信息（假设artifacts[0]为最新）
+                  const latestTag = image.artifact_count && image.artifact_count > 0 && image.artifacts && image.artifacts[0] ? image.artifacts[0] : null;
+                  const pullCmd = `docker pull mingpower.cn:8866/${image.name}${latestTag && latestTag.tags && latestTag.tags[0] ? ':' + latestTag.tags[0].name : ''}`;
+                  return (
+                    <Col key={image.id || image.name} xs={24} sm={12} md={8} lg={6}>
+                      <Card
+                        title={<span style={{ fontWeight: 600, fontSize: 16, color: '#1d3557' }}>{image.name}</span>}
+                        bordered={false}
+                        style={{
+                          minHeight: 120,
+                          borderRadius: 14,
+                          background: 'linear-gradient(135deg, #f8fafc 0%, #e0f7fa 100%)',
+                          boxShadow: '0 2px 8px #e0f7fa',
+                          marginBottom: 8,
+                          transition: 'box-shadow 0.2s',
+                        }}
+                        bodyStyle={{ padding: 18 }}
+                        hoverable
+                      >
+                        <div style={{ color: '#888', fontSize: 13, marginBottom: 8 }}>镜像</div>
+                        <div style={{ background: '#f6ffed', borderRadius: 6, padding: '8px 10px', fontSize: 13, color: '#222', wordBreak: 'break-all', marginBottom: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                          <span>
+                            <span style={{ color: '#52c41a', fontWeight: 500 }}>docker pull</span> <span style={{ color: '#1d3557' }}>{pullCmd.replace('docker pull ', '')}</span>
+                          </span>
+                          <CopyOutlined style={{ color: '#1890ff', fontSize: 18, marginLeft: 8, cursor: 'pointer' }} onClick={() => {navigator.clipboard.writeText(pullCmd); message.success('已复制');}} />
+                        </div>
+                        <ul style={{ fontSize: 13, color: '#555', margin: 0, paddingLeft: 18, listStyle: 'disc' }}>
+                          <li>Tag数: {image.artifact_count !== undefined ? image.artifact_count : '--'}</li>
+                          <li>Pull次数: {image.pull_count !== undefined ? image.pull_count : '--'}</li>
+                          <li>创建时间: {image.creation_time ? image.creation_time.slice(0, 10) : '--'}</li>
+                          <li>项目: {image.project_id !== undefined ? image.project_id : '--'}</li>
+                          {latestTag && latestTag.tags && latestTag.tags[0] && (
+                            <>
+                              <li>最新Tag: {latestTag.tags[0].name}</li>
+                              <li>Tag创建时间: {latestTag.push_time ? latestTag.push_time.slice(0, 19).replace('T', ' ') : '--'}</li>
+                              <li>大小: {latestTag.size ? (latestTag.size / 1024 / 1024).toFixed(2) + ' MB' : '--'}</li>
+                            </>
+                          )}
+                        </ul>
+                      </Card>
+                    </Col>
+                  );
+                })
               )}
             </Row>
           </Spin>
