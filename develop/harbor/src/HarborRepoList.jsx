@@ -3,7 +3,7 @@ import { Card, Row, Col, Input, Spin, message, Empty } from 'antd';
 import axios from 'axios';
 
 const { Search } = Input;
-const HARBOR_API = 'http://mingpower.cn:8866/api/v2.0/projects'; // 替换为你的Harbor API地址
+const HARBOR_API = 'https://mingpower.cn:8866/api/v2.0/projects'; // 替换为你的Harbor API地址
 
 const HarborRepoList = () => {
   const [repos, setRepos] = useState([]);
@@ -15,8 +15,8 @@ const HarborRepoList = () => {
       const res = await axios.get(HARBOR_API, {
         params: searchVal ? { name: searchVal } : {},
         auth: {
-          username: 'your-username', // Harbor用户名
-          password: 'your-password', // Harbor密码
+          username: 'admin', // Harbor用户名
+          password: '~E?h^pu%oc1', // Harbor密码
         },
       });
       setRepos(res.data);
