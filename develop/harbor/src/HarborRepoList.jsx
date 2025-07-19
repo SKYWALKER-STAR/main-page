@@ -91,7 +91,7 @@ const HarborRepoList = () => {
                   </div>
                   <div style={{ marginBottom: 8, color: '#555', fontSize: 15 }}>
                     <span style={{ display: 'inline-block', minWidth: 60 }}>创建时间:</span>
-                    <span>{repo.creation_time}</span>
+                    <span>{repo.creation_time ? repo.creation_time.slice(0, 10) : ''}</span>
                   </div>
                   <div style={{ marginBottom: 8, color: '#888', fontSize: 13 }}>
                     <span style={{ display: 'inline-block', minWidth: 60 }}>ID:</span>
@@ -130,9 +130,17 @@ const HarborRepoList = () => {
                       bodyStyle={{ padding: 18 }}
                       hoverable
                     >
-                      <div style={{ color: '#888', fontSize: 13, marginBottom: 8 }}>镜像仓库</div>
+                      <div style={{ color: '#888', fontSize: 13, marginBottom: 8 }}>镜像</div>
                       <div style={{ background: '#f6ffed', borderRadius: 6, padding: '8px 10px', fontSize: 13, color: '#222', wordBreak: 'break-all', marginBottom: 6 }}>
-                        <span style={{ color: '#52c41a', fontWeight: 500 }}>docker pull</span> <span style={{ color: '#1d3557' }}>{image.name}</span>
+                        <span style={{ color: '#52c41a', fontWeight: 500 }}>docker pull</span> <span style={{ color: '#1d3557' }}>mingpower.cn:8866/{image.name}</span>
+                      </div>
+                      <div style={{ fontSize: 13, color: '#555', marginBottom: 4 }}>
+                        <span style={{ marginRight: 12 }}>Tag数: {image.artifact_count !== undefined ? image.artifact_count : '--'}</span>
+                        <span style={{ marginRight: 12 }}>Pull次数: {image.pull_count !== undefined ? image.pull_count : '--'}</span>
+                        <span>创建时间: {image.creation_time ? image.creation_time.slice(0, 10) : '--'}</span>
+                      </div>
+                      <div style={{ fontSize: 13, color: '#888' }}>
+                        <span>项目: {image.project_id !== undefined ? image.project_id : '--'}</span>
                       </div>
                     </Card>
                   </Col>
