@@ -3,11 +3,13 @@ import { Card, Row, Col, Input, Spin, message, Empty } from 'antd';
 import axios from 'axios';
 
 const { Search } = Input;
-const HARBOR_API = 'http://mingpower.cn:8866/api/v2.0/projects'; // 替换为你的Harbor API地址
+const HARBOR_API = 'https://mingpower.cn:8866/api/v2.0/projects'; // 替换为你的Harbor API地址
 
 const HarborRepoList = () => {
   const [repos, setRepos] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [repoImages, setRepoImages] = useState({}); // { projectName: [repo1, repo2, ...] }
+  const [loadingImages, setLoadingImages] = useState({}); // { projectName: true/false }
 
   const fetchRepos = async (searchVal = '') => {
     setLoading(true);
@@ -15,8 +17,8 @@ const HarborRepoList = () => {
       const res = await axios.get(HARBOR_API, {
         params: searchVal ? { name: searchVal } : {},
         auth: {
-          username: 'your-username', // Harbor用户名
-          password: 'your-password', // Harbor密码
+          username: 'admin', // Harbor用户名
+          password: '~E?h^pu%oc1', // Harbor密码
         },
       });
       setRepos(res.data);
@@ -24,6 +26,23 @@ const HarborRepoList = () => {
       message.error('获取仓库列表失败');
     }
     setLoading(false);
+  };
+
+  // 获取某个项目下的镜像仓库
+  const fetchProjectRepos = async (projectName) => {
+    setLoadingImages(prev => ({ ...prev, [projectName]: true }));
+    try {
+      const res = await axios.get(`https://mingpower.cn:8866/api/v2.0/projects/${projectName}/repositories`, {
+        auth: {
+          username: 'admin',
+          password: '~E?h^pu%oc1',
+        },
+      });
+      setRepoImages(prev => ({ ...prev, [projectName]: res.data }));
+    } catch (err) {
+      message.error('获取镜像仓库失败');
+    }
+    setLoadingImages(prev => ({ ...prev, [projectName]: false }));
   };
 
   useEffect(() => {
@@ -51,11 +70,39 @@ const HarborRepoList = () => {
                 <Card
                   title={repo.name}
                   bordered
-                  style={{ minHeight: 180, borderRadius: 10, background: '#fff', boxShadow: '0 2px 8px #f0f1f2' }}
+                  style={{ minHeight: 220, borderRadius: 10, background: '#fff', boxShadow: '0 2px 8px #f0f1f2' }}
+                  extra={
+                    <a
+                      href="#"
+                      onClick={e => {
+                        e.preventDefault();
+                        fetchProjectRepos(repo.name);
+                      }}
+                    >
+                      查看镜像
+                    </a>
+                  }
                 >
                   <p>公开: {repo.public ? '是' : '否'}</p>
                   <p>创建时间: {repo.creation_time}</p>
                   <p>ID: {repo.project_id}</p>
+                  <div style={{ marginTop: 12 }}>
+                    {loadingImages[repo.name] ? (
+                      <Spin size="small" />
+                    ) : repoImages[repo.name] ? (
+                      repoImages[repo.name].length === 0 ? (
+                        <span style={{ color: '#888' }}>无镜像仓库</span>
+                      ) : (
+                        <ul style={{ paddingLeft: 16 }}>
+                          {repoImages[repo.name].map(image => (
+                            <li key={image.id || image.name} style={{ fontSize: 13 }}>
+                              {image.name}
+                            </li>
+                          ))}
+                        </ul>
+                      )
+                    ) : null}
+                  </div>
                 </Card>
               </Col>
             ))
