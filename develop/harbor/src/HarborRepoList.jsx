@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CopyOutlined } from '@ant-design/icons';
+import { Tooltip, notification } from 'antd';
 import { Card, Row, Col, Input, Spin, message, Empty } from 'antd';
 import axios from 'axios';
 
@@ -146,10 +147,22 @@ const HarborRepoList = () => {
                           display: 'flex',
                           alignItems: 'center',
                           whiteSpace: 'nowrap',
-                          overflow: 'auto',
+                          overflow: 'hidden',
                         }}>
                           <span style={{ color: '#52c41a', fontWeight: 500 }}>docker pull</span>
-                          <span style={{ color: '#1d3557', marginLeft: 6, flex: 1, whiteSpace: 'nowrap', overflow: 'auto' }}>{pullCmd.replace('docker pull ', '')}</span>
+                          <Tooltip title={pullCmd.replace('docker pull ', '')} placement="topLeft">
+                            <span style={{
+                              color: '#1d3557',
+                              marginLeft: 6,
+                              flex: 1,
+                              whiteSpace: 'nowrap',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                              cursor: 'pointer',
+                              display: 'inline-block',
+                              verticalAlign: 'middle',
+                            }}>{pullCmd.replace('docker pull ', '')}</span>
+                          </Tooltip>
                           <span
                             style={{
                               marginLeft: 12,
@@ -163,7 +176,12 @@ const HarborRepoList = () => {
                             onClick={e => {
                               e.stopPropagation();
                               navigator.clipboard.writeText(pullCmd);
-                              message.success('已经复制成功');
+                              notification.success({
+                                message: '已复制成功',
+                                description: '',
+                                placement: 'top',
+                                duration: 1.5
+                              });
                             }}
                           >
                             <CopyOutlined style={{ color: '#1890ff', fontSize: 18 }} />
@@ -176,15 +194,30 @@ const HarborRepoList = () => {
                           <li>项目: {image.project_id !== undefined ? image.project_id : '--'}</li>
                           {image.artifacts && image.artifacts.length > 0 && image.artifacts.map((artifact, idx) => (
                             artifact.tags && artifact.tags.length > 0 && artifact.tags.map((tag, tIdx) => (
-                              <li key={tag.name + tIdx} style={{ marginBottom: 2 }}>
-                                <span style={{ color: '#1890ff', fontWeight: 500 }}>Tag: {tag.name}</span>
-                                <span style={{ marginLeft: 8, color: '#888' }}>
-                                  创建: {artifact.push_time ? artifact.push_time.slice(0, 19).replace('T', ' ') : '--'}
-                                </span>
-                                <span style={{ marginLeft: 8, color: '#888' }}>
-                                  大小: {artifact.size ? (artifact.size / 1024 / 1024).toFixed(2) + ' MB' : '--'}
-                                </span>
-                              </li>
+                              <div key={tag.name + tIdx} style={{
+                                background: '#f0f5ff',
+                                borderRadius: 8,
+                                padding: '8px 12px',
+                                marginBottom: 8,
+                                display: 'flex',
+                                alignItems: 'center',
+                                flexWrap: 'wrap',
+                                boxShadow: '0 1px 4px #e6eaf3',
+                              }}>
+                                <span style={{
+                                  background: '#1890ff',
+                                  color: '#fff',
+                                  borderRadius: 4,
+                                  padding: '2px 10px',
+                                  fontWeight: 600,
+                                  fontSize: 13,
+                                  marginRight: 12,
+                                  letterSpacing: 1,
+                                }}>Tag: {tag.name}</span>
+                                <span style={{ color: '#555', fontSize: 13, marginRight: 14 }}>大小: {artifact.size ? (artifact.size / 1024 / 1024).toFixed(2) + ' MB' : '--'}</span>
+                                <span style={{ color: '#888', fontSize: 13, marginRight: 14 }}>Digest: {artifact.digest ? artifact.digest.slice(0, 16) + '...' : '--'}</span>
+                                <span style={{ color: '#888', fontSize: 13, marginRight: 14 }}>架构: {artifact.extra_attrs && artifact.extra_attrs.architecture ? artifact.extra_attrs.architecture : '--'}</span>
+                              </div>
                             ))
                           ))}
                         </ul>
