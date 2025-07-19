@@ -137,23 +137,28 @@ const HarborRepoList = () => {
                       >
                         <div style={{ color: '#888', fontSize: 13, marginBottom: 8 }}>镜像</div>
                         <div style={{ background: '#f6ffed', borderRadius: 6, padding: '8px 10px', fontSize: 13, color: '#222', wordBreak: 'break-all', marginBottom: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <span>
-                            <span style={{ color: '#52c41a', fontWeight: 500 }}>docker pull</span> <span style={{ color: '#1d3557' }}>{pullCmd.replace('docker pull ', '')}</span>
-                          </span>
-                          <CopyOutlined style={{ color: '#1890ff', fontSize: 18, marginLeft: 8, cursor: 'pointer' }} onClick={() => {navigator.clipboard.writeText(pullCmd); message.success('已复制');}} />
+                          <span style={{ color: '#52c41a', fontWeight: 500 }}>docker pull</span>
+                          <span style={{ color: '#1d3557', marginLeft: 6, flex: 1 }}>{pullCmd.replace('docker pull ', '')}</span>
+                          <CopyOutlined style={{ color: '#1890ff', fontSize: 18, marginLeft: 12, cursor: 'pointer' }} onClick={e => { e.stopPropagation(); navigator.clipboard.writeText(pullCmd); message.success('已复制'); }} />
                         </div>
                         <ul style={{ fontSize: 13, color: '#555', margin: 0, paddingLeft: 18, listStyle: 'disc' }}>
                           <li>Tag数: {image.artifact_count !== undefined ? image.artifact_count : '--'}</li>
                           <li>Pull次数: {image.pull_count !== undefined ? image.pull_count : '--'}</li>
                           <li>创建时间: {image.creation_time ? image.creation_time.slice(0, 10) : '--'}</li>
                           <li>项目: {image.project_id !== undefined ? image.project_id : '--'}</li>
-                          {latestTag && latestTag.tags && latestTag.tags[0] && (
-                            <>
-                              <li>最新Tag: {latestTag.tags[0].name}</li>
-                              <li>Tag创建时间: {latestTag.push_time ? latestTag.push_time.slice(0, 19).replace('T', ' ') : '--'}</li>
-                              <li>大小: {latestTag.size ? (latestTag.size / 1024 / 1024).toFixed(2) + ' MB' : '--'}</li>
-                            </>
-                          )}
+                          {image.artifacts && image.artifacts.length > 0 && image.artifacts.map((artifact, idx) => (
+                            artifact.tags && artifact.tags.length > 0 && artifact.tags.map((tag, tIdx) => (
+                              <li key={tag.name + tIdx} style={{ marginBottom: 2 }}>
+                                <span style={{ color: '#1890ff', fontWeight: 500 }}>Tag: {tag.name}</span>
+                                <span style={{ marginLeft: 8, color: '#888' }}>
+                                  创建: {artifact.push_time ? artifact.push_time.slice(0, 19).replace('T', ' ') : '--'}
+                                </span>
+                                <span style={{ marginLeft: 8, color: '#888' }}>
+                                  大小: {artifact.size ? (artifact.size / 1024 / 1024).toFixed(2) + ' MB' : '--'}
+                                </span>
+                              </li>
+                            ))
+                          ))}
                         </ul>
                       </Card>
                     </Col>
