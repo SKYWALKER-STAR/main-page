@@ -1,3 +1,4 @@
+import { fetchRepoArtifacts } from './harborApi';
 import React, { useEffect, useState } from 'react';
 import { CopyOutlined, GithubOutlined } from '@ant-design/icons';
 import { Tooltip, notification } from 'antd';
@@ -13,6 +14,11 @@ const HarborRepoList = () => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [images, setImages] = useState([]);
   const [loadingImages, setLoadingImages] = useState(false);
+  // 新增：用于下拉展示project下repo及artifact
+  const [expandedProject, setExpandedProject] = useState(null);
+  const [projectRepos, setProjectRepos] = useState([]);
+  const [projectReposLoading, setProjectReposLoading] = useState(false);
+  const [repoArtifactsMap, setRepoArtifactsMap] = useState({}); // { repoName: [artifact, ...] }
   const [modalVisible, setModalVisible] = useState(false);
   const [modalCmd, setModalCmd] = useState('');
   const [inputVal, setInputVal] = useState('');
@@ -173,34 +179,126 @@ const HarborRepoList = () => {
             </Col>
           ) : (
             repos.map(repo => (
-              <Col key={repo.project_id} span={24} style={{ width: '100%' }}>
-                <Card
-                  title={<span style={{ fontWeight: 600, fontSize: 18, color: '#2b3a55' }}>{repo.name}</span>}
-                  bordered={false}
-                  style={{
-                    minHeight: 80,
-                    borderRadius: 14,
-                    background: 'linear-gradient(90deg, #e0e7ff 0%, #f0f4ff 100%)',
-                    boxShadow: '0 2px 8px #e0e7ff',
-                    cursor: 'pointer',
-                    transition: 'box-shadow 0.2s',
-                    marginBottom: 0,
-                    width: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                  }}
-                  bodyStyle={{ padding: 18 }}
-                  hoverable
-                  onClick={() => fetchProjectRepos(repo.name)}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 32, flexWrap: 'wrap' }}>
-                    <span style={{ color: '#555', fontSize: 15 }}>公开: <span style={{ color: repo.public ? '#52c41a' : '#faad14', fontWeight: 500 }}>{repo.public ? '是' : '否'}</span></span>
-                    <span style={{ color: '#555', fontSize: 15 }}>创建时间: <span style={{ fontWeight: 500 }}>{repo.creation_time ? repo.creation_time.slice(0, 10) : ''}</span></span>
-                    <span style={{ color: '#888', fontSize: 13 }}>ID: <span style={{ fontWeight: 500 }}>{repo.project_id}</span></span>
-                    <span style={{ color: '#1890ff', fontWeight: 500, fontSize: 15, marginLeft: 'auto' }}>点击查看详细镜像</span>
-                  </div>
-                </Card>
-              </Col>
+              <React.Fragment key={repo.project_id}>
+                <Col span={24} style={{ width: '70%', margin: '0 auto', minWidth: 360, maxWidth: 900 }}>
+                  <Card
+                    title={<span style={{ fontWeight: 600, fontSize: 18, color: '#2b3a55' }}>{repo.name}</span>}
+                    bordered={false}
+                    style={{
+                      minHeight: 80,
+                      borderRadius: 14,
+                      background: 'linear-gradient(90deg, #e0e7ff 0%, #f0f4ff 100%)',
+                      boxShadow: '0 2px 8px #e0e7ff',
+                      cursor: 'pointer',
+                      transition: 'box-shadow 0.2s',
+                      marginBottom: 0,
+                      width: '100%',
+                      display: 'flex',
+                      flexDirection: 'column',
+                    }}
+                    bodyStyle={{ padding: 18 }}
+                    hoverable
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 32, flexWrap: 'wrap' }}>
+                      <span style={{ color: '#555', fontSize: 15 }}>公开: <span style={{ color: repo.public ? '#52c41a' : '#faad14', fontWeight: 500 }}>{repo.public ? '是' : '否'}</span></span>
+                      <span style={{ color: '#555', fontSize: 15 }}>创建时间: <span style={{ fontWeight: 500 }}>{repo.creation_time ? repo.creation_time.slice(0, 10) : ''}</span></span>
+                      <span style={{ color: '#888', fontSize: 13 }}>ID: <span style={{ fontWeight: 500 }}>{repo.project_id}</span></span>
+                      <span style={{ color: '#1890ff', fontWeight: 500, fontSize: 15, marginLeft: 'auto' }}>点击查看详细镜像</span>
+                      <button
+                        style={{
+                          marginLeft: 18,
+                          background: '#2563eb',
+                          color: '#fff',
+                          border: 'none',
+                          borderRadius: 16,
+                          padding: '4px 18px',
+                          fontSize: 15,
+                          fontWeight: 500,
+                          cursor: 'pointer',
+                          transition: 'background 0.2s',
+                        }}
+                        onClick={async (e) => {
+                          e.stopPropagation();
+                          if (expandedProject === repo.name) {
+                            setExpandedProject(null);
+                            setProjectRepos([]);
+                            setRepoArtifactsMap({});
+                            return;
+                          }
+                          setExpandedProject(repo.name);
+                          setProjectReposLoading(true);
+                          // 获取repo列表
+                          try {
+                            const res = await axios.get(`https://mingpower.cn:8866/api/v2.0/projects/${repo.name}/repositories`, {
+                              auth: {
+                                username: 'admin',
+                                password: '~E?h^pu%oc1',
+                              },
+                            });
+                            setProjectRepos(res.data);
+                            // 获取每个repo下artifact
+                            const artifactsMap = {};
+                            for (const r of res.data) {
+                              artifactsMap[r.name] = await fetchRepoArtifacts(repo.name, r.name.replace(`${repo.name}/`, ''));
+                            }
+                            setRepoArtifactsMap(artifactsMap);
+                          } catch (err) {
+                            setProjectRepos([]);
+                            setRepoArtifactsMap({});
+                          }
+                          setProjectReposLoading(false);
+                        }}
+                      >
+                        展开仓库与artifact
+                      </button>
+                    </div>
+                  </Card>
+                </Col>
+                {/* 下拉区域 */}
+                {expandedProject === repo.name && (
+                  <Col span={24} style={{ width: '100%', background: 'rgba(240,245,255,0.7)', borderRadius: 12, marginBottom: 18, boxShadow: '0 2px 8px #e0e7ff', padding: 18 }}>
+                    {projectReposLoading ? (
+                      <Spin />
+                    ) : (
+                      projectRepos.length === 0 ? (
+                        <div style={{ color: '#aaa', fontSize: 15, padding: 12 }}>暂无仓库</div>
+                      ) : (
+                        projectRepos.map(r => (
+                          <div key={r.name} style={{ marginBottom: 18 }}>
+                            <div style={{ fontWeight: 600, fontSize: 16, color: '#1d3557', marginBottom: 6 }}>{r.name.replace(`${repo.name}/`, '')}</div>
+                            {(repoArtifactsMap[r.name] && repoArtifactsMap[r.name].length > 0) ? (
+                              <table style={{ width: '100%', borderCollapse: 'collapse', background: 'transparent', marginBottom: 8 }}>
+                                <thead>
+                                  <tr style={{ background: '#f0f5ff' }}>
+                                    <th style={{ padding: '6px 4px', fontWeight: 700, color: '#1d3557', fontSize: 13, borderRadius: 4, textAlign: 'left' }}>Tag</th>
+                                    <th style={{ padding: '6px 4px', fontWeight: 700, color: '#1d3557', fontSize: 13, borderRadius: 4, textAlign: 'left' }}>大小</th>
+                                    <th style={{ padding: '6px 4px', fontWeight: 700, color: '#1d3557', fontSize: 13, borderRadius: 4, textAlign: 'left' }}>Digest</th>
+                                    <th style={{ padding: '6px 4px', fontWeight: 700, color: '#1d3557', fontSize: 13, borderRadius: 4, textAlign: 'left' }}>架构</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {repoArtifactsMap[r.name].map((artifact, idx) => (
+                                    (artifact.tags && artifact.tags.length > 0) ? artifact.tags.map((tag, tIdx) => (
+                                      <tr key={tag.name + tIdx} style={{ borderBottom: '1px solid #e0e7ef' }}>
+                                        <td style={{ padding: '6px 4px', fontWeight: 600, color: '#1890ff', fontSize: 13 }}>{tag.name}</td>
+                                        <td style={{ padding: '6px 4px', color: '#555', fontSize: 12 }}>{artifact.size ? (artifact.size / 1024 / 1024).toFixed(2) + ' MB' : '--'}</td>
+                                        <td style={{ padding: '6px 4px', color: '#888', fontSize: 12 }}>{artifact.digest ? artifact.digest.slice(0, 16) + '...' : '--'}</td>
+                                        <td style={{ padding: '6px 4px', color: '#888', fontSize: 12 }}>{artifact.extra_attrs && artifact.extra_attrs.architecture ? artifact.extra_attrs.architecture : '--'}</td>
+                                      </tr>
+                                    )) : null
+                                  ))}
+                                </tbody>
+                              </table>
+                            ) : (
+                              <div style={{ color: '#aaa', fontSize: 14, padding: 8 }}>暂无artifact</div>
+                            )}
+                          </div>
+                        ))
+                      )
+                    )}
+                  </Col>
+                )}
+              </React.Fragment>
             ))
           )}
         </Row>
