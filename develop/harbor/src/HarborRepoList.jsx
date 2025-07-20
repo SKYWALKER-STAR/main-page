@@ -526,18 +526,21 @@ const HarborRepoList = () => {
         bodyStyle={{ background: 'linear-gradient(120deg, #232946 0%, #1a2233 100%)', borderRadius: 16, padding: 0, boxShadow: '0 4px 32px #0003' }}
         style={{ top: 80 }}
       >
-        <div style={{
-          padding: 28,
-          background: 'none',
-          borderRadius: 16,
-          color: '#e3eafc',
-          fontFamily: 'Fira Mono, Consolas, monospace',
-          fontSize: 16,
-          maxHeight: 600,
-          overflow: 'auto',
-          boxShadow: '0 2px 16px #23294644',
-          border: '1px solid #232946',
-        }}>
+        <div
+          style={{
+            padding: 28,
+            background: 'none',
+            borderRadius: 16,
+            color: '#e3eafc',
+            fontFamily: 'Fira Mono, Consolas, monospace',
+            fontSize: 16,
+            maxHeight: 600,
+            overflow: 'auto',
+            boxShadow: '0 2px 16px #23294644',
+            border: '1px solid #232946',
+          }}
+          className="artifact-json-scroll"
+        >
           <pre style={{
             margin: 0,
             color: '#e3eafc',
