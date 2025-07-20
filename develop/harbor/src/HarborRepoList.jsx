@@ -137,8 +137,23 @@ const HarborRepoList = () => {
                   // 默认复制第一个tag
                   const defaultTag = tagList.length > 0 ? tagList[0] : '';
                   const pullCmd = `docker pull mingpower.cn:8866/${image.name}${defaultTag ? ':' + defaultTag : ''}`;
-                  // 所有tag的命令
-                  const allTagCmds = tagList.map(tag => `docker pull mingpower.cn:8866/${image.name}:${tag}`).join('\n');
+                  // 所有tag的命令，带 version 信息（如有）
+                  const allTagCmds = (image.artifacts && image.artifacts.length > 0)
+                    ? image.artifacts.flatMap(artifact =>
+                        (artifact.tags && artifact.tags.length > 0)
+                          ? artifact.tags.map(tag => {
+                              // version 可能在 tag 或 artifact.extra_attrs.version
+                              let version = '';
+                              if (tag.version) {
+                                version = tag.version;
+                              } else if (artifact.extra_attrs && artifact.extra_attrs.version) {
+                                version = artifact.extra_attrs.version;
+                              }
+                              return `docker pull mingpower.cn:8866/${image.name}:${tag.name}` + (version ? `    # version: ${version}` : '');
+                            })
+                          : []
+                      ).join('\n')
+                    : '';
                   return (
                     <Col key={image.id || image.name} xs={24} sm={12} md={8} lg={6}>
                       <Card
