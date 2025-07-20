@@ -518,16 +518,36 @@ const HarborRepoList = () => {
       </Modal>
       {/* artifact详情json弹窗 */}
       <Modal
-        title="artifact原始数据详情"
+        title={<span style={{ fontWeight: 700, fontSize: 20, color: '#2563eb', letterSpacing: 1 }}>镜像详情</span>}
         open={artifactDetailVisible}
         onCancel={() => setArtifactDetailVisible(false)}
         footer={null}
-        width={700}
-        bodyStyle={{ background: '#181c24', borderRadius: 12, padding: 0, boxShadow: '0 4px 32px #0002' }}
+        width={720}
+        bodyStyle={{ background: 'linear-gradient(120deg, #232946 0%, #1a2233 100%)', borderRadius: 16, padding: 0, boxShadow: '0 4px 32px #0003' }}
         style={{ top: 80 }}
       >
-        <div style={{ padding: 24, background: '#181c24', borderRadius: 12, color: '#fff', fontFamily: 'Fira Mono, Consolas, monospace', fontSize: 15, maxHeight: 600, overflow: 'auto' }}>
-          <pre style={{ margin: 0, color: '#fff', background: 'none', fontSize: 15, lineHeight: 1.7 }}>
+        <div style={{
+          padding: 28,
+          background: 'none',
+          borderRadius: 16,
+          color: '#e3eafc',
+          fontFamily: 'Fira Mono, Consolas, monospace',
+          fontSize: 16,
+          maxHeight: 600,
+          overflow: 'auto',
+          boxShadow: '0 2px 16px #23294644',
+          border: '1px solid #232946',
+        }}>
+          <pre style={{
+            margin: 0,
+            color: '#e3eafc',
+            background: 'none',
+            fontSize: 16,
+            lineHeight: 1.8,
+            wordBreak: 'break-all',
+            whiteSpace: 'pre-wrap',
+            letterSpacing: 0.2,
+          }}>
             {artifactDetailData ? JSON.stringify(artifactDetailData, null, 2) : ''}
           </pre>
         </div>
