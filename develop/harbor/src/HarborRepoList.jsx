@@ -22,6 +22,9 @@ const HarborRepoList = () => {
   const [modalVisible, setModalVisible] = useState(false);
   const [modalCmd, setModalCmd] = useState('');
   const [inputVal, setInputVal] = useState('');
+  // artifact详情弹窗
+  const [artifactDetailVisible, setArtifactDetailVisible] = useState(false);
+  const [artifactDetailData, setArtifactDetailData] = useState(null);
 
   const fetchRepos = async (searchVal = '') => {
     setLoading(true);
@@ -301,7 +304,14 @@ const HarborRepoList = () => {
                                       const pullCmd = `docker pull mingpower.cn:8866/${r.name}:${tag.name}`;
                                       return (
                                         <tr key={tag.name + tIdx} style={{ borderBottom: '1px solid #e0e7ef' }}>
-                                          <td style={{ padding: '8px 6px', fontWeight: 600, color: '#1890ff', fontSize: 14, textAlign: 'left', verticalAlign: 'middle', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                          <td style={{ padding: '8px 6px', fontWeight: 600, color: '#1890ff', fontSize: 14, textAlign: 'left', verticalAlign: 'middle', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', cursor: 'pointer', textDecoration: 'underline', transition: 'color 0.18s' }}
+                                            onClick={() => {
+                                              setArtifactDetailData(artifact);
+                                              setArtifactDetailVisible(true);
+                                            }}
+                                            onMouseEnter={e => e.currentTarget.style.color = '#1746a2'}
+                                            onMouseLeave={e => e.currentTarget.style.color = '#1890ff'}
+                                          >
                                             <Tooltip title={tag.name} placement="topLeft">
                                               <span style={{ display: 'inline-block', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', verticalAlign: 'middle' }}>{tag.name}</span>
                                             </Tooltip>
@@ -504,6 +514,22 @@ const HarborRepoList = () => {
           >
             <CopyOutlined style={{ color: '#2563eb', fontSize: 28 }} />
           </span>
+        </div>
+      </Modal>
+      {/* artifact详情json弹窗 */}
+      <Modal
+        title="artifact原始数据详情"
+        open={artifactDetailVisible}
+        onCancel={() => setArtifactDetailVisible(false)}
+        footer={null}
+        width={700}
+        bodyStyle={{ background: '#181c24', borderRadius: 12, padding: 0, boxShadow: '0 4px 32px #0002' }}
+        style={{ top: 80 }}
+      >
+        <div style={{ padding: 24, background: '#181c24', borderRadius: 12, color: '#fff', fontFamily: 'Fira Mono, Consolas, monospace', fontSize: 15, maxHeight: 600, overflow: 'auto' }}>
+          <pre style={{ margin: 0, color: '#fff', background: 'none', fontSize: 15, lineHeight: 1.7 }}>
+            {artifactDetailData ? JSON.stringify(artifactDetailData, null, 2) : ''}
+          </pre>
         </div>
       </Modal>
     </React.Fragment>
