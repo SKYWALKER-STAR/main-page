@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CopyOutlined } from '@ant-design/icons';
 import { Tooltip, notification } from 'antd';
-import { Card, Row, Col, Input, Spin, message, Empty } from 'antd';
+import { Card, Row, Col, Input, Spin, message, Empty, Modal } from 'antd';
 import axios from 'axios';
 
 const { Search } = Input;
@@ -13,6 +13,8 @@ const HarborRepoList = () => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [images, setImages] = useState([]);
   const [loadingImages, setLoadingImages] = useState(false);
+  const [modalVisible, setModalVisible] = useState(false);
+  const [modalCmd, setModalCmd] = useState('');
 
   const fetchRepos = async (searchVal = '') => {
     setLoading(true);
@@ -56,7 +58,10 @@ const HarborRepoList = () => {
 
   return (
     <div style={{ padding: 32, maxWidth: 1200, margin: '0 auto' }}>
-      <h2 style={{ marginBottom: 24 }}>Harbor 仓库卡片展示</h2>
+      <h2 style={{ marginBottom: 24, display: 'flex', alignItems: 'center', fontSize: 28 }}>
+        <img src={require('../../images/cloud-up-f.png')} alt="minicloud" style={{ width: 36, height: 36, marginRight: 12, verticalAlign: 'middle' }} />
+        minicloud
+      </h2>
       <Search
         placeholder="输入项目名称搜索"
         enterButton="搜索"
@@ -118,8 +123,22 @@ const HarborRepoList = () => {
               ) : (
                 images.map(image => {
                   // 取最新tag信息（假设artifacts[0]为最新）
-                  const latestTag = image.artifact_count && image.artifact_count > 0 && image.artifacts && image.artifacts[0] ? image.artifacts[0] : null;
-                  const pullCmd = `docker pull mingpower.cn:8866/${image.name}${latestTag && latestTag.tags && latestTag.tags[0] ? ':' + latestTag.tags[0].name : ''}`;
+                  // 取所有tag，生成复制命令
+                  let tagList = [];
+                  if (image.artifacts && image.artifacts.length > 0) {
+                    image.artifacts.forEach(artifact => {
+                      if (artifact.tags && artifact.tags.length > 0) {
+                        artifact.tags.forEach(tag => {
+                          tagList.push(tag.name);
+                        });
+                      }
+                    });
+                  }
+                  // 默认复制第一个tag
+                  const defaultTag = tagList.length > 0 ? tagList[0] : '';
+                  const pullCmd = `docker pull mingpower.cn:8866/${image.name}${defaultTag ? ':' + defaultTag : ''}`;
+                  // 所有tag的命令
+                  const allTagCmds = tagList.map(tag => `docker pull mingpower.cn:8866/${image.name}:${tag}`).join('\n');
                   return (
                     <Col key={image.id || image.name} xs={24} sm={12} md={8} lg={6}>
                       <Card
@@ -135,6 +154,10 @@ const HarborRepoList = () => {
                         }}
                         bodyStyle={{ padding: 18 }}
                         hoverable
+                        onClick={() => {
+                          setModalCmd(allTagCmds || pullCmd);
+                          setModalVisible(true);
+                        }}
                       >
                         <div style={{ color: '#888', fontSize: 13, marginBottom: 8 }}>镜像</div>
                         <div style={{
@@ -176,12 +199,7 @@ const HarborRepoList = () => {
                             onClick={e => {
                               e.stopPropagation();
                               navigator.clipboard.writeText(pullCmd);
-                              notification.success({
-                                message: '已复制成功',
-                                description: '',
-                                placement: 'top',
-                                duration: 1.5
-                              });
+                              message.success('已复制成功');
                             }}
                           >
                             <CopyOutlined style={{ color: '#1890ff', fontSize: 18 }} />
@@ -230,6 +248,16 @@ const HarborRepoList = () => {
           </Spin>
         </div>
       )}
+      <Modal
+        title="拉取命令"
+        open={modalVisible}
+        onCancel={() => setModalVisible(false)}
+        footer={null}
+      >
+        <pre style={{ background: '#f6f8fa', borderRadius: 8, padding: 16, fontSize: 15, overflowX: 'auto' }}>
+          <code>{modalCmd}</code>
+        </pre>
+      </Modal>
     </div>
   );
 };
