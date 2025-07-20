@@ -113,7 +113,7 @@ const HarborRepoList = () => {
           <GithubOutlined style={{ fontSize: 20, marginRight: 6 }} /> Harbor Gitlab
         </a>
       </div>
-      <div style={{ padding: 32, maxWidth: 1200, margin: '0 auto' }}>
+      <div style={{ padding: 32, maxWidth: 1200, margin: '0 auto', overflowX: 'hidden' }}>
         {/* Bing风格搜索栏 */}
         {/* ...existing code... */}
       </div>
@@ -166,42 +166,39 @@ const HarborRepoList = () => {
         </form>
       </div>
       <Spin spinning={loading}>
-        <Row gutter={[24, 24]}>
+        <Row gutter={[0, 18]} style={{ flexDirection: 'column', margin: 0, width: '100%' }}>
           {(!repos || repos.length === 0) && !loading ? (
             <Col span={24} style={{ textAlign: 'center' }}>
               <Empty description="暂无数据" />
             </Col>
           ) : (
             repos.map(repo => (
-              <Col key={repo.project_id} xs={24} sm={12} md={8} lg={6}>
+              <Col key={repo.project_id} span={24} style={{ width: '100%' }}>
                 <Card
                   title={<span style={{ fontWeight: 600, fontSize: 18, color: '#2b3a55' }}>{repo.name}</span>}
                   bordered={false}
                   style={{
-                    minHeight: 200,
-                    borderRadius: 16,
-                    background: 'linear-gradient(135deg, #e0e7ff 0%, #f0f4ff 100%)',
-                    boxShadow: '0 4px 16px #e0e7ff',
+                    minHeight: 80,
+                    borderRadius: 14,
+                    background: 'linear-gradient(90deg, #e0e7ff 0%, #f0f4ff 100%)',
+                    boxShadow: '0 2px 8px #e0e7ff',
                     cursor: 'pointer',
                     transition: 'box-shadow 0.2s',
+                    marginBottom: 0,
+                    width: '100%',
+                    display: 'flex',
+                    flexDirection: 'column',
                   }}
-                  bodyStyle={{ padding: 20 }}
+                  bodyStyle={{ padding: 18 }}
                   hoverable
                   onClick={() => fetchProjectRepos(repo.name)}
                 >
-                  <div style={{ marginBottom: 8, color: '#555', fontSize: 15 }}>
-                    <span style={{ display: 'inline-block', minWidth: 60 }}>公开:</span>
-                    <span style={{ color: repo.public ? '#52c41a' : '#faad14', fontWeight: 500 }}>{repo.public ? '是' : '否'}</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 32, flexWrap: 'wrap' }}>
+                    <span style={{ color: '#555', fontSize: 15 }}>公开: <span style={{ color: repo.public ? '#52c41a' : '#faad14', fontWeight: 500 }}>{repo.public ? '是' : '否'}</span></span>
+                    <span style={{ color: '#555', fontSize: 15 }}>创建时间: <span style={{ fontWeight: 500 }}>{repo.creation_time ? repo.creation_time.slice(0, 10) : ''}</span></span>
+                    <span style={{ color: '#888', fontSize: 13 }}>ID: <span style={{ fontWeight: 500 }}>{repo.project_id}</span></span>
+                    <span style={{ color: '#1890ff', fontWeight: 500, fontSize: 15, marginLeft: 'auto' }}>点击查看详细镜像</span>
                   </div>
-                  <div style={{ marginBottom: 8, color: '#555', fontSize: 15 }}>
-                    <span style={{ display: 'inline-block', minWidth: 60 }}>创建时间:</span>
-                    <span>{repo.creation_time ? repo.creation_time.slice(0, 10) : ''}</span>
-                  </div>
-                  <div style={{ marginBottom: 8, color: '#888', fontSize: 13 }}>
-                    <span style={{ display: 'inline-block', minWidth: 60 }}>ID:</span>
-                    <span>{repo.project_id}</span>
-                  </div>
-                  <div style={{ color: '#1890ff', marginTop: 12, fontWeight: 500, fontSize: 15 }}>点击卡片查看镜像</div>
                 </Card>
               </Col>
             ))
@@ -209,213 +206,107 @@ const HarborRepoList = () => {
         </Row>
       </Spin>
       {selectedProject && (
-        <div style={{ marginTop: 40 }}>
+        <div style={{ marginTop: 40, maxWidth: 1100, marginLeft: 'auto', marginRight: 'auto' }}>
           <h3 style={{ marginBottom: 24 }}>项目 {selectedProject} 下的镜像仓库</h3>
           <Spin spinning={loadingImages}>
-            <Row gutter={[24, 24]}>
-              {(!images || images.length === 0) && !loadingImages ? (
-                <Col span={24} style={{ textAlign: 'center' }}>
-                  <Empty description="暂无镜像仓库" />
-                </Col>
-              ) : (
-                images.map(image => {
-                  // 取最新tag信息（假设artifacts[0]为最新）
-                  // 取所有tag，生成复制命令
-                  let tagList = [];
-                  if (image.artifacts && image.artifacts.length > 0) {
-                    image.artifacts.forEach(artifact => {
-                      if (artifact.tags && artifact.tags.length > 0) {
-                        artifact.tags.forEach(tag => {
-                          tagList.push(tag.name);
-                        });
-                      }
-                    });
-                  }
-                  // 默认复制第一个tag
-                  const defaultTag = tagList.length > 0 ? tagList[0] : '';
-                  const pullCmd = `docker pull mingpower.cn:8866/${image.name}${defaultTag ? ':' + defaultTag : ''}`;
-                  // 所有tag的命令，带 version 信息（如有）
-                  const allTagCmds = (image.artifacts && image.artifacts.length > 0)
-                    ? image.artifacts.flatMap(artifact =>
-                        (artifact.tags && artifact.tags.length > 0)
-                          ? artifact.tags.map(tag => {
-                              // version 可能在 tag 或 artifact.extra_attrs.version
-                              let version = '';
-                              if (tag.version) {
-                                version = tag.version;
-                              } else if (artifact.extra_attrs && artifact.extra_attrs.version) {
-                                version = artifact.extra_attrs.version;
-                              }
-                              return `docker pull mingpower.cn:8866/${image.name}:${tag.name}` + (version ? `    # version: ${version}` : '');
-                            })
-                          : []
-                      ).join('\n')
-                    : '';
-                  return (
-                    <Col key={image.id || image.name} xs={24} sm={12} md={8} lg={6}>
-                      <Card
-                        title={<span style={{ fontWeight: 600, fontSize: 16, color: '#1d3557' }}>{image.name}</span>}
-                        bordered={false}
-                        style={{
-                          minHeight: 120,
-                          borderRadius: 14,
-                          background: 'linear-gradient(135deg, #f8fafc 0%, #e0f7fa 100%)',
-                          boxShadow: '0 2px 8px #e0f7fa',
-                          marginBottom: 8,
-                          transition: 'box-shadow 0.2s',
-                        }}
-                        bodyStyle={{ padding: 18 }}
-                        hoverable
-                        onClick={() => {
-                          setModalCmd(allTagCmds || pullCmd);
-                          setModalVisible(true);
-                        }}
-                      >
-                        <div style={{ color: '#888', fontSize: 13, marginBottom: 8 }}>镜像</div>
-                        <div style={{
-                          background: '#f6ffed',
-                          borderRadius: 6,
-                          padding: '8px 10px',
-                          fontSize: 13,
-                          color: '#222',
-                          marginBottom: 10,
-                          display: 'flex',
-                          alignItems: 'center',
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                        }}>
-                          <span style={{ color: '#52c41a', fontWeight: 500 }}>docker pull</span>
-                          <Tooltip title={pullCmd.replace('docker pull ', '')} placement="topLeft">
-                            <span style={{
-                              color: '#1d3557',
-                              marginLeft: 6,
-                              flex: 1,
-                              whiteSpace: 'nowrap',
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis',
-                              cursor: 'pointer',
-                              display: 'inline-block',
-                              verticalAlign: 'middle',
-                            }}>{pullCmd.replace('docker pull ', '')}</span>
-                          </Tooltip>
-                          <span
-                            style={{
-                              marginLeft: 12,
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              cursor: 'pointer',
-                              transition: 'transform 0.15s',
-                            }}
-                            onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.2)'}
-                            onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
-                            onClick={e => {
-                              e.stopPropagation();
-                              navigator.clipboard.writeText(pullCmd);
-                              message.success('已复制成功');
-                            }}
-                          >
-                            <CopyOutlined style={{ color: '#1890ff', fontSize: 18 }} />
-                          </span>
-                        </div>
-                        <div style={{
-                          marginTop: 8,
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: 8,
-                        }}>
-                          <div style={{
-                            display: 'flex',
-                            flexWrap: 'wrap',
-                            gap: 16,
-                            marginBottom: 2,
-                          }}>
-                            {/* 最新Tag名称 */}
-                            <div style={{
-                              minWidth: 120,
-                              background: '#e8f5e9',
-                              color: '#388e3c',
-                              borderRadius: 6,
-                              padding: '4px 14px',
-                              fontWeight: 600,
-                              fontSize: 13,
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: 6,
-                            }}>最新Tag: <span style={{ fontWeight: 700, marginLeft: 4 }}>{(image.artifacts && image.artifacts[0] && image.artifacts[0].tags && image.artifacts[0].tags[0]) ? image.artifacts[0].tags[0].name : '--'}</span></div>
-                            <div style={{
-                              minWidth: 90,
-                              background: '#e3f2fd',
-                              color: '#1976d2',
-                              borderRadius: 6,
-                              padding: '4px 14px',
-                              fontWeight: 600,
-                              fontSize: 13,
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: 6,
-                            }}>Pull次数: <span style={{ fontWeight: 700, marginLeft: 4 }}>{image.pull_count !== undefined ? image.pull_count : '--'}</span></div>
-                            <div style={{
-                              minWidth: 120,
-                              background: '#fff3e0',
-                              color: '#ef6c00',
-                              borderRadius: 6,
-                              padding: '4px 14px',
-                              fontWeight: 600,
-                              fontSize: 13,
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: 6,
-                            }}>创建时间: <span style={{ fontWeight: 700, marginLeft: 4 }}>{image.creation_time ? image.creation_time.slice(0, 10) : '--'}</span></div>
-                            <div style={{
-                              minWidth: 80,
-                              background: '#ede7f6',
-                              color: '#6d4caf',
-                              borderRadius: 6,
-                              padding: '4px 14px',
-                              fontWeight: 600,
-                              fontSize: 13,
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: 6,
-                            }}>项目: <span style={{ fontWeight: 700, marginLeft: 4 }}>{image.project_id !== undefined ? image.project_id : '--'}</span></div>
-                          </div>
-                          {/* tag详细信息卡片化 */}
-                          {image.artifacts && image.artifacts.length > 0 && image.artifacts.map((artifact, idx) => (
-                            artifact.tags && artifact.tags.length > 0 && artifact.tags.map((tag, tIdx) => (
-                              <div key={tag.name + tIdx} style={{
-                                background: '#f0f5ff',
-                                borderRadius: 8,
-                                padding: '10px 16px',
-                                marginBottom: 2,
-                                display: 'flex',
-                                alignItems: 'center',
-                                flexWrap: 'wrap',
-                                boxShadow: '0 1px 4px #e6eaf3',
-                                gap: 14,
-                              }}>
-                                <span style={{
-                                  background: '#1890ff',
-                                  color: '#fff',
-                                  borderRadius: 4,
-                                  padding: '2px 12px',
-                                  fontWeight: 700,
-                                  fontSize: 14,
-                                  marginRight: 10,
-                                  letterSpacing: 1,
-                                }}>Tag: {tag.name}</span>
-                                <span style={{ color: '#555', fontSize: 13, fontWeight: 500 }}>大小: <span style={{ fontWeight: 700 }}>{artifact.size ? (artifact.size / 1024 / 1024).toFixed(2) + ' MB' : '--'}</span></span>
-                                <span style={{ color: '#888', fontSize: 13 }}>Digest: <span style={{ fontWeight: 500 }}>{artifact.digest ? artifact.digest.slice(0, 16) + '...' : '--'}</span></span>
-                                <span style={{ color: '#888', fontSize: 13 }}>架构: <span style={{ fontWeight: 500 }}>{artifact.extra_attrs && artifact.extra_attrs.architecture ? artifact.extra_attrs.architecture : '--'}</span></span>
-                              </div>
-                            ))
-                          ))}
-                        </div>
-                      </Card>
-                    </Col>
-                  );
-                })
-              )}
-            </Row>
+            {(!images || images.length === 0) && !loadingImages ? (
+              <div style={{ textAlign: 'center', width: '100%' }}>
+                <Empty description="暂无镜像仓库" />
+              </div>
+            ) : (
+              images.map(image => {
+                // 取所有tag，生成复制命令
+                let tagList = [];
+                if (image.artifacts && image.artifacts.length > 0) {
+                  image.artifacts.forEach(artifact => {
+                    if (artifact.tags && artifact.tags.length > 0) {
+                      artifact.tags.forEach(tag => {
+                        tagList.push(tag.name);
+                      });
+                    }
+                  });
+                }
+                // 默认复制第一个tag
+                const defaultTag = tagList.length > 0 ? tagList[0] : '';
+                const pullCmd = `docker pull mingpower.cn:8866/${image.name}${defaultTag ? ':' + defaultTag : ''}`;
+                // 所有tag的命令，带 version 信息（如有）
+                const allTagCmds = (image.artifacts && image.artifacts.length > 0)
+                  ? image.artifacts.flatMap(artifact =>
+                      (artifact.tags && artifact.tags.length > 0)
+                        ? artifact.tags.map(tag => {
+                            let version = '';
+                            if (tag.version) {
+                              version = tag.version;
+                            } else if (artifact.extra_attrs && artifact.extra_attrs.version) {
+                              version = artifact.extra_attrs.version;
+                            }
+                            return `docker pull mingpower.cn:8866/${image.name}:${tag.name}` + (version ? `    # version: ${version}` : '');
+                          })
+                        : []
+                    ).join('\n')
+                  : '';
+                return (
+                  <Card
+                    key={image.id || image.name}
+                    bordered={false}
+                    style={{
+                      borderRadius: 14,
+                      background: 'linear-gradient(90deg, #f8fafc 0%, #e0f7fa 100%)',
+                      boxShadow: '0 2px 8px #e0f7fa',
+                      marginBottom: 18,
+                      width: '100%',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      cursor: 'pointer',
+                      transition: 'box-shadow 0.2s',
+                    }}
+                    bodyStyle={{ padding: 18 }}
+                    hoverable
+                    onClick={() => {
+                      setModalCmd(allTagCmds || pullCmd);
+                      setModalVisible(true);
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 32, flexWrap: 'wrap', marginBottom: 8 }}>
+                      <span style={{ fontWeight: 600, fontSize: 17, color: '#1d3557', minWidth: 180 }}>{image.name}</span>
+                      <span style={{ color: '#388e3c', fontWeight: 600, fontSize: 14 }}>最新Tag: <span style={{ fontWeight: 700 }}>{(image.artifacts && image.artifacts[0] && image.artifacts[0].tags && image.artifacts[0].tags[0]) ? image.artifacts[0].tags[0].name : '--'}</span></span>
+                      <span style={{ color: '#1976d2', fontWeight: 600, fontSize: 14 }}>Pull次数: <span style={{ fontWeight: 700 }}>{image.pull_count !== undefined ? image.pull_count : '--'}</span></span>
+                      <span style={{ color: '#ef6c00', fontWeight: 600, fontSize: 14 }}>创建时间: <span style={{ fontWeight: 700 }}>{image.creation_time ? image.creation_time.slice(0, 10) : '--'}</span></span>
+                      <span style={{ color: '#6d4caf', fontWeight: 600, fontSize: 14 }}>项目: <span style={{ fontWeight: 700 }}>{image.project_id !== undefined ? image.project_id : '--'}</span></span>
+                    </div>
+                    {/* artifact详细信息列表 */}
+                    <div style={{ width: '100%' }}>
+                      {(image.artifacts && image.artifacts.length > 0) ? (
+                        <table style={{ width: '100%', borderCollapse: 'collapse', background: 'transparent' }}>
+                          <thead>
+                            <tr style={{ background: '#f0f5ff' }}>
+                              <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left' }}>Tag</th>
+                              <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left' }}>大小</th>
+                              <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left' }}>Digest</th>
+                              <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left' }}>架构</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {image.artifacts.map((artifact, idx) => (
+                              artifact.tags && artifact.tags.length > 0 && artifact.tags.map((tag, tIdx) => (
+                                <tr key={tag.name + tIdx} style={{ borderBottom: '1px solid #e0e7ef' }}>
+                                  <td style={{ padding: '8px 6px', fontWeight: 600, color: '#1890ff', fontSize: 14 }}>{tag.name}</td>
+                                  <td style={{ padding: '8px 6px', color: '#555', fontSize: 13 }}>{artifact.size ? (artifact.size / 1024 / 1024).toFixed(2) + ' MB' : '--'}</td>
+                                  <td style={{ padding: '8px 6px', color: '#888', fontSize: 13 }}>{artifact.digest ? artifact.digest.slice(0, 16) + '...' : '--'}</td>
+                                  <td style={{ padding: '8px 6px', color: '#888', fontSize: 13 }}>{artifact.extra_attrs && artifact.extra_attrs.architecture ? artifact.extra_attrs.architecture : '--'}</td>
+                                </tr>
+                              ))
+                            ))}
+                          </tbody>
+                        </table>
+                      ) : (
+                        <div style={{ color: '#aaa', fontSize: 14, padding: 12 }}>暂无artifact信息</div>
+                      )}
+                    </div>
+                  </Card>
+                );
+              })
+            )}
           </Spin>
         </div>
       )}
@@ -426,10 +317,10 @@ const HarborRepoList = () => {
         footer={null}
         bodyStyle={{ padding: 0 }}
       >
-        <div style={{ display: 'flex', alignItems: 'flex-start', padding: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'stretch', padding: 0, borderRadius: 10, overflow: 'hidden', border: '1px solid #e5e7eb', boxShadow: '0 2px 12px #e0e7ff' }}>
           <pre style={{
             background: '#f6f8fa',
-            borderRadius: '8px 0 0 8px',
+            borderRadius: 0,
             padding: 18,
             fontSize: 15,
             overflowX: 'auto',
@@ -437,7 +328,7 @@ const HarborRepoList = () => {
             flex: 1,
             minHeight: 120,
             userSelect: 'all',
-            borderRight: '1px solid #e5e7eb',
+            border: 'none',
             wordBreak: 'break-all',
           }}>
             <code>{modalCmd}</code>
@@ -450,10 +341,11 @@ const HarborRepoList = () => {
               height: '100%',
               minWidth: 60,
               background: '#f6f8fa',
-              borderRadius: '0 8px 8px 0',
+              borderRadius: 0,
               cursor: 'pointer',
               transition: 'background 0.18s, transform 0.18s',
               fontSize: 24,
+              borderLeft: '1px solid #e5e7eb',
             }}
             onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.18)'}
             onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
