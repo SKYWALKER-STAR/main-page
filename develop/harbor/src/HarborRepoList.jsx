@@ -15,6 +15,7 @@ const HarborRepoList = () => {
   const [loadingImages, setLoadingImages] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
   const [modalCmd, setModalCmd] = useState('');
+  const [inputVal, setInputVal] = useState('');
 
   const fetchRepos = async (searchVal = '') => {
     setLoading(true);
@@ -54,6 +55,16 @@ const HarborRepoList = () => {
 
   useEffect(() => {
     fetchRepos();
+    // 设置tab标题和favicon
+    document.title = 'minicloud';
+    let favicon = document.querySelector("link[rel='icon']");
+    if (!favicon) {
+      favicon = document.createElement('link');
+      favicon.rel = 'icon';
+      document.head.appendChild(favicon);
+    }
+    favicon.type = 'image/png';
+    favicon.href = require('./images/cloud-up-f.png');
   }, []);
 
   return (
@@ -62,36 +73,54 @@ const HarborRepoList = () => {
         <img src={require('./images/cloud-up-f.png')} alt="minicloud" style={{ width: 36, height: 36, marginRight: 12, verticalAlign: 'middle' }} />
         minicloud
       </h2>
-      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 32 }}>
-        <Search
-          placeholder="输入项目名称搜索"
-          enterButton="搜索"
-          onSearch={val => fetchRepos(val)}
-          style={{
-            width: 540,
-            height: 48,
-            borderRadius: 24,
-            boxShadow: '0 2px 16px 0 rgba(0,0,0,0.08)',
-            fontSize: 20,
-            background: '#fff',
-            border: '1px solid #e5e7eb',
-            paddingLeft: 24,
-            paddingRight: 24,
-            transition: 'box-shadow 0.2s',
+      {/* Bing风格搜索栏 */}
+      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 36 }}>
+        <form
+          onSubmit={e => {
+            e.preventDefault();
+            fetchRepos(inputVal);
           }}
-          inputProps={{
-            style: {
+          style={{ display: 'flex', alignItems: 'center', width: 600, maxWidth: '90%' }}
+        >
+          <input
+            type="text"
+            placeholder="输入项目名称搜索"
+            value={inputVal}
+            onChange={e => setInputVal(e.target.value)}
+            style={{
+              flex: 1,
               height: 48,
-              borderRadius: 24,
+              borderRadius: '24px 0 0 24px',
               fontSize: 20,
               background: '#fff',
-              border: 'none',
-              boxShadow: 'none',
-              paddingLeft: 24,
-              paddingRight: 24,
-            }
-          }}
-        />
+              border: '1px solid #e5e7eb',
+              boxShadow: '0 2px 16px 0 rgba(0,0,0,0.08)',
+              paddingLeft: 28,
+              outline: 'none',
+              transition: 'box-shadow 0.2s',
+              borderRight: 'none',
+            }}
+          />
+          <button
+            type="submit"
+            style={{
+              height: 48,
+              minWidth: 100,
+              borderRadius: '0 24px 24px 0',
+              background: '#2563eb',
+              color: '#fff',
+              fontSize: 20,
+              border: '1px solid #2563eb',
+              borderLeft: 'none',
+              cursor: 'pointer',
+              fontWeight: 500,
+              letterSpacing: 2,
+              transition: 'background 0.2s',
+            }}
+          >
+            搜索
+          </button>
+        </form>
       </div>
       <Spin spinning={loading}>
         <Row gutter={[24, 24]}>
