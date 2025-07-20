@@ -278,14 +278,21 @@ const HarborRepoList = () => {
                           <div key={r.name} style={{ marginBottom: 18 }}>
                             <div style={{ fontWeight: 600, fontSize: 16, color: '#1d3557', marginBottom: 6 }}>{r.name.replace(`${repo.name}/`, '')}</div>
                             {(repoArtifactsMap[r.name] && repoArtifactsMap[r.name].length > 0) ? (
-                              <table style={{ width: '100%', borderCollapse: 'collapse', background: 'transparent', marginBottom: 8 }}>
+                              <table style={{ width: '100%', borderCollapse: 'collapse', background: 'transparent', marginBottom: 8, tableLayout: 'fixed' }}>
+                                <colgroup>
+                                  <col style={{ width: '120px' }} />
+                                  <col style={{ width: '90px' }} />
+                                  <col style={{ width: '180px' }} />
+                                  <col style={{ width: '100px' }} />
+                                  <col style={{ width: '260px' }} />
+                                </colgroup>
                                 <thead>
                                   <tr style={{ background: '#f0f5ff' }}>
-                                    <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left', verticalAlign: 'middle' }}>Tag</th>
-                                    <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left', verticalAlign: 'middle' }}>大小</th>
-                                    <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left', verticalAlign: 'middle' }}>Digest</th>
-                                    <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left', verticalAlign: 'middle' }}>架构</th>
-                                    <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left', verticalAlign: 'middle' }}>拉取命令</th>
+                                    <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left', verticalAlign: 'middle', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Tag</th>
+                                    <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left', verticalAlign: 'middle', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>大小</th>
+                                    <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left', verticalAlign: 'middle', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Digest</th>
+                                    <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left', verticalAlign: 'middle', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>架构</th>
+                                    <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left', verticalAlign: 'middle', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>拉取命令</th>
                                   </tr>
                                 </thead>
                                 <tbody>
@@ -294,12 +301,26 @@ const HarborRepoList = () => {
                                       const pullCmd = `docker pull mingpower.cn:8866/${r.name}:${tag.name}`;
                                       return (
                                         <tr key={tag.name + tIdx} style={{ borderBottom: '1px solid #e0e7ef' }}>
-                                          <td style={{ padding: '8px 6px', fontWeight: 600, color: '#1890ff', fontSize: 14, textAlign: 'left', verticalAlign: 'middle' }}>{tag.name}</td>
-                                          <td style={{ padding: '8px 6px', color: '#555', fontSize: 13, textAlign: 'left', verticalAlign: 'middle' }}>{artifact.size ? (artifact.size / 1024 / 1024).toFixed(2) + ' MB' : '--'}</td>
-                                          <td style={{ padding: '8px 6px', color: '#888', fontSize: 13, textAlign: 'left', verticalAlign: 'middle' }}>{artifact.digest ? artifact.digest.slice(0, 16) + '...' : '--'}</td>
-                                          <td style={{ padding: '8px 6px', color: '#888', fontSize: 13, textAlign: 'left', verticalAlign: 'middle' }}>{artifact.extra_attrs && artifact.extra_attrs.architecture ? artifact.extra_attrs.architecture : '--'}</td>
-                                          <td style={{ padding: '8px 6px', color: '#2563eb', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6, textAlign: 'left', verticalAlign: 'middle' }}>
-                                            <span style={{ userSelect: 'all' }}>{pullCmd}</span>
+                                          <td style={{ padding: '8px 6px', fontWeight: 600, color: '#1890ff', fontSize: 14, textAlign: 'left', verticalAlign: 'middle', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                            <Tooltip title={tag.name} placement="topLeft">
+                                              <span style={{ display: 'inline-block', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', verticalAlign: 'middle' }}>{tag.name}</span>
+                                            </Tooltip>
+                                          </td>
+                                          <td style={{ padding: '8px 6px', color: '#555', fontSize: 13, textAlign: 'left', verticalAlign: 'middle', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{artifact.size ? (artifact.size / 1024 / 1024).toFixed(2) + ' MB' : '--'}</td>
+                                          <td style={{ padding: '8px 6px', color: '#888', fontSize: 13, textAlign: 'left', verticalAlign: 'middle', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                            <Tooltip title={artifact.digest} placement="topLeft">
+                                              <span style={{ display: 'inline-block', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', verticalAlign: 'middle' }}>{artifact.digest ? artifact.digest.slice(0, 16) + '...' : '--'}</span>
+                                            </Tooltip>
+                                          </td>
+                                          <td style={{ padding: '8px 6px', color: '#888', fontSize: 13, textAlign: 'left', verticalAlign: 'middle', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                            <Tooltip title={artifact.extra_attrs && artifact.extra_attrs.architecture ? artifact.extra_attrs.architecture : '--'} placement="topLeft">
+                                              <span style={{ display: 'inline-block', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', verticalAlign: 'middle' }}>{artifact.extra_attrs && artifact.extra_attrs.architecture ? artifact.extra_attrs.architecture : '--'}</span>
+                                            </Tooltip>
+                                          </td>
+                                          <td style={{ padding: '8px 6px', color: '#2563eb', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6, textAlign: 'left', verticalAlign: 'middle', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                            <Tooltip title={pullCmd} placement="topLeft">
+                                              <span style={{ userSelect: 'all', display: 'inline-block', maxWidth: '180px', overflow: 'hidden', textOverflow: 'ellipsis', verticalAlign: 'middle' }}>{pullCmd}</span>
+                                            </Tooltip>
                                             <span
                                               style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
                                               onClick={() => {
