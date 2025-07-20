@@ -203,19 +203,17 @@ const HarborRepoList = () => {
                       <span style={{ color: '#555', fontSize: 15 }}>公开: <span style={{ color: repo.public ? '#52c41a' : '#faad14', fontWeight: 500 }}>{repo.public ? '是' : '否'}</span></span>
                       <span style={{ color: '#555', fontSize: 15 }}>创建时间: <span style={{ fontWeight: 500 }}>{repo.creation_time ? repo.creation_time.slice(0, 10) : ''}</span></span>
                       <span style={{ color: '#888', fontSize: 13 }}>ID: <span style={{ fontWeight: 500 }}>{repo.project_id}</span></span>
-                      <span style={{ color: '#1890ff', fontWeight: 500, fontSize: 15, marginLeft: 'auto' }}>点击查看详细镜像</span>
-                      <button
+                      <span
                         style={{
-                          marginLeft: 18,
-                          background: '#2563eb',
-                          color: '#fff',
-                          border: 'none',
-                          borderRadius: 16,
-                          padding: '4px 18px',
-                          fontSize: 15,
+                          color: '#2563eb',
                           fontWeight: 500,
+                          fontSize: 15,
+                          marginLeft: 'auto',
                           cursor: 'pointer',
-                          transition: 'background 0.2s',
+                          border: 'none',
+                          background: 'none',
+                          padding: 0,
+                          transition: 'color 0.2s',
                         }}
                         onClick={async (e) => {
                           e.stopPropagation();
@@ -227,7 +225,6 @@ const HarborRepoList = () => {
                           }
                           setExpandedProject(repo.name);
                           setProjectReposLoading(true);
-                          // 获取repo列表
                           try {
                             const res = await axios.get(`https://mingpower.cn:8866/api/v2.0/projects/${repo.name}/repositories`, {
                               auth: {
@@ -236,7 +233,6 @@ const HarborRepoList = () => {
                               },
                             });
                             setProjectRepos(res.data);
-                            // 获取每个repo下artifact
                             const artifactsMap = {};
                             for (const r of res.data) {
                               artifactsMap[r.name] = await fetchRepoArtifacts(repo.name, r.name.replace(`${repo.name}/`, ''));
@@ -248,15 +244,17 @@ const HarborRepoList = () => {
                           }
                           setProjectReposLoading(false);
                         }}
+                        onMouseEnter={e => e.currentTarget.style.color = '#1746a2'}
+                        onMouseLeave={e => e.currentTarget.style.color = '#2563eb'}
                       >
-                        展开仓库与artifact
-                      </button>
+                        点击查看镜像
+                      </span>
                     </div>
                   </Card>
                 </Col>
                 {/* 下拉区域 */}
                 {expandedProject === repo.name && (
-                  <Col span={24} style={{ width: '100%', background: 'rgba(240,245,255,0.7)', borderRadius: 12, marginBottom: 18, boxShadow: '0 2px 8px #e0e7ff', padding: 18 }}>
+                  <Col span={24} style={{ width: '70%', margin: '0 auto', minWidth: 360, maxWidth: 900, background: 'rgba(240,245,255,0.7)', borderRadius: 12, marginBottom: 18, boxShadow: '0 2px 8px #e0e7ff', padding: 18 }}>
                     {projectReposLoading ? (
                       <Spin />
                     ) : (
@@ -274,18 +272,36 @@ const HarborRepoList = () => {
                                     <th style={{ padding: '6px 4px', fontWeight: 700, color: '#1d3557', fontSize: 13, borderRadius: 4, textAlign: 'left' }}>大小</th>
                                     <th style={{ padding: '6px 4px', fontWeight: 700, color: '#1d3557', fontSize: 13, borderRadius: 4, textAlign: 'left' }}>Digest</th>
                                     <th style={{ padding: '6px 4px', fontWeight: 700, color: '#1d3557', fontSize: 13, borderRadius: 4, textAlign: 'left' }}>架构</th>
+                                    <th style={{ padding: '6px 4px', fontWeight: 700, color: '#1d3557', fontSize: 13, borderRadius: 4, textAlign: 'left' }}>拉取命令</th>
                                   </tr>
                                 </thead>
                                 <tbody>
                                   {repoArtifactsMap[r.name].map((artifact, idx) => (
-                                    (artifact.tags && artifact.tags.length > 0) ? artifact.tags.map((tag, tIdx) => (
-                                      <tr key={tag.name + tIdx} style={{ borderBottom: '1px solid #e0e7ef' }}>
-                                        <td style={{ padding: '6px 4px', fontWeight: 600, color: '#1890ff', fontSize: 13 }}>{tag.name}</td>
-                                        <td style={{ padding: '6px 4px', color: '#555', fontSize: 12 }}>{artifact.size ? (artifact.size / 1024 / 1024).toFixed(2) + ' MB' : '--'}</td>
-                                        <td style={{ padding: '6px 4px', color: '#888', fontSize: 12 }}>{artifact.digest ? artifact.digest.slice(0, 16) + '...' : '--'}</td>
-                                        <td style={{ padding: '6px 4px', color: '#888', fontSize: 12 }}>{artifact.extra_attrs && artifact.extra_attrs.architecture ? artifact.extra_attrs.architecture : '--'}</td>
-                                      </tr>
-                                    )) : null
+                                    (artifact.tags && artifact.tags.length > 0) ? artifact.tags.map((tag, tIdx) => {
+                                      const pullCmd = `docker pull mingpower.cn:8866/${r.name}:${tag.name}`;
+                                      return (
+                                        <tr key={tag.name + tIdx} style={{ borderBottom: '1px solid #e0e7ef' }}>
+                                          <td style={{ padding: '6px 4px', fontWeight: 600, color: '#1890ff', fontSize: 13 }}>{tag.name}</td>
+                                          <td style={{ padding: '6px 4px', color: '#555', fontSize: 12 }}>{artifact.size ? (artifact.size / 1024 / 1024).toFixed(2) + ' MB' : '--'}</td>
+                                          <td style={{ padding: '6px 4px', color: '#888', fontSize: 12 }}>{artifact.digest ? artifact.digest.slice(0, 16) + '...' : '--'}</td>
+                                          <td style={{ padding: '6px 4px', color: '#888', fontSize: 12 }}>{artifact.extra_attrs && artifact.extra_attrs.architecture ? artifact.extra_attrs.architecture : '--'}</td>
+                                          <td style={{ padding: '6px 4px', color: '#2563eb', fontSize: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
+                                            <span style={{ userSelect: 'all' }}>{pullCmd}</span>
+                                            <span
+                                              style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
+                                              onClick={() => {
+                                                navigator.clipboard.writeText(pullCmd);
+                                                message.success('已复制');
+                                              }}
+                                              onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.18)'}
+                                              onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+                                            >
+                                              <CopyOutlined style={{ color: '#2563eb', fontSize: 18 }} />
+                                            </span>
+                                          </td>
+                                        </tr>
+                                      );
+                                    }) : null
                                   ))}
                                 </tbody>
                               </table>
