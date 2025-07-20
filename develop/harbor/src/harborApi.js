@@ -1,3 +1,6 @@
+import axios from 'axios';
+import { message } from 'antd';
+
 // 查询单个artifact详细内容
 // projectName: 项目名，repoName: 仓库名，digest: artifact唯一digest
 export const fetchArtifactDetail = async (projectName, repoName, digest) => {
