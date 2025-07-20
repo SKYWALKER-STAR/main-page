@@ -62,12 +62,37 @@ const HarborRepoList = () => {
         <img src={require('./images/cloud-up-f.png')} alt="minicloud" style={{ width: 36, height: 36, marginRight: 12, verticalAlign: 'middle' }} />
         minicloud
       </h2>
-      <Search
-        placeholder="输入项目名称搜索"
-        enterButton="搜索"
-        onSearch={val => fetchRepos(val)}
-        style={{ width: 320, marginBottom: 32 }}
-      />
+      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 32 }}>
+        <Search
+          placeholder="输入项目名称搜索"
+          enterButton="搜索"
+          onSearch={val => fetchRepos(val)}
+          style={{
+            width: 540,
+            height: 48,
+            borderRadius: 24,
+            boxShadow: '0 2px 16px 0 rgba(0,0,0,0.08)',
+            fontSize: 20,
+            background: '#fff',
+            border: '1px solid #e5e7eb',
+            paddingLeft: 24,
+            paddingRight: 24,
+            transition: 'box-shadow 0.2s',
+          }}
+          inputProps={{
+            style: {
+              height: 48,
+              borderRadius: 24,
+              fontSize: 20,
+              background: '#fff',
+              border: 'none',
+              boxShadow: 'none',
+              paddingLeft: 24,
+              paddingRight: 24,
+            }
+          }}
+        />
+      </div>
       <Spin spinning={loading}>
         <Row gutter={[24, 24]}>
           {(!repos || repos.length === 0) && !loading ? (
