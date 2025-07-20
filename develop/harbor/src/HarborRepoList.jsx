@@ -1,6 +1,6 @@
 import { fetchRepoArtifacts } from './harborApi';
 import React, { useEffect, useState } from 'react';
-import { CopyOutlined, GithubOutlined } from '@ant-design/icons';
+import { CopyOutlined, GithubOutlined, EyeOutlined } from '@ant-design/icons';
 import { Tooltip, notification } from 'antd';
 import { Card, Row, Col, Input, Spin, message, Empty, Modal } from 'antd';
 import axios from 'axios';
@@ -95,7 +95,7 @@ const HarborRepoList = () => {
           <span style={{ color: '#fff', fontWeight: 700, fontSize: 22, letterSpacing: 1 }}>minicloud</span>
         </div>
         <a
-          href="https://gitlab.com/richinfo-harbor"
+          href="https://github.com/goharbor/harbor"
           target="_blank"
           rel="noopener noreferrer"
           style={{
@@ -116,7 +116,7 @@ const HarborRepoList = () => {
           onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.18)'}
           onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.08)'}
         >
-          <GithubOutlined style={{ fontSize: 20, marginRight: 6 }} /> Harbor Gitlab
+          <GithubOutlined style={{ fontSize: 20, marginRight: 6 }} /> Harbor Github
         </a>
       </div>
       <div style={{ padding: 32, maxWidth: 1200, margin: '0 auto', overflowX: 'hidden' }}>
@@ -199,55 +199,68 @@ const HarborRepoList = () => {
                     bodyStyle={{ padding: 18 }}
                     hoverable
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 32, flexWrap: 'wrap' }}>
-                      <span style={{ color: '#555', fontSize: 15 }}>公开: <span style={{ color: repo.public ? '#52c41a' : '#faad14', fontWeight: 500 }}>{repo.public ? '是' : '否'}</span></span>
-                      <span style={{ color: '#555', fontSize: 15 }}>创建时间: <span style={{ fontWeight: 500 }}>{repo.creation_time ? repo.creation_time.slice(0, 10) : ''}</span></span>
-                      <span style={{ color: '#888', fontSize: 13 }}>ID: <span style={{ fontWeight: 500 }}>{repo.project_id}</span></span>
-                      <span
-                        style={{
-                          color: '#2563eb',
-                          fontWeight: 500,
-                          fontSize: 15,
-                          marginLeft: 'auto',
-                          cursor: 'pointer',
-                          border: 'none',
-                          background: 'none',
-                          padding: 0,
-                          transition: 'color 0.2s',
-                        }}
-                        onClick={async (e) => {
-                          e.stopPropagation();
-                          if (expandedProject === repo.name) {
-                            setExpandedProject(null);
-                            setProjectRepos([]);
-                            setRepoArtifactsMap({});
-                            return;
-                          }
-                          setExpandedProject(repo.name);
-                          setProjectReposLoading(true);
-                          try {
-                            const res = await axios.get(`https://mingpower.cn:8866/api/v2.0/projects/${repo.name}/repositories`, {
-                              auth: {
-                                username: 'admin',
-                                password: '~E?h^pu%oc1',
-                              },
-                            });
-                            setProjectRepos(res.data);
-                            const artifactsMap = {};
-                            for (const r of res.data) {
-                              artifactsMap[r.name] = await fetchRepoArtifacts(repo.name, r.name.replace(`${repo.name}/`, ''));
-                            }
-                            setRepoArtifactsMap(artifactsMap);
-                          } catch (err) {
-                            setProjectRepos([]);
-                            setRepoArtifactsMap({});
-                          }
-                          setProjectReposLoading(false);
-                        }}
-                        onMouseEnter={e => e.currentTarget.style.color = '#1746a2'}
-                        onMouseLeave={e => e.currentTarget.style.color = '#2563eb'}
-                      >
-                        点击查看镜像
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 32,
+                        flexWrap: 'wrap',
+                        background: 'linear-gradient(90deg, #e3f2fd 0%, #f0f4ff 100%)',
+                        borderRadius: 10,
+                        padding: '10px 18px',
+                        marginBottom: 2,
+                        boxShadow: '0 1px 4px #e0e7ff',
+                      }}
+                    >
+                      <span style={{ color: '#555', fontSize: 15, fontWeight: 500 }}>公开: <span style={{ color: repo.public ? '#52c41a' : '#faad14', fontWeight: 700 }}>{repo.public ? '是' : '否'}</span></span>
+                      <span style={{ color: '#555', fontSize: 15, fontWeight: 500 }}>创建时间: <span style={{ fontWeight: 700 }}>{repo.creation_time ? repo.creation_time.slice(0, 10) : ''}</span></span>
+                      <span style={{ color: '#888', fontSize: 13, fontWeight: 500 }}>ID: <span style={{ fontWeight: 700 }}>{repo.project_id}</span></span>
+                      <span style={{ color: '#1976d2', fontSize: 15, fontWeight: 500 }}>Owner: <span style={{ fontWeight: 700 }}>{repo.owner_name || '--'}</span></span>
+                      <span style={{ color: '#ef6c00', fontSize: 15, fontWeight: 500 }}>Repo数: <span style={{ fontWeight: 700 }}>{repo.repo_count !== undefined ? repo.repo_count : '--'}</span></span>
+                      <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center' }}>
+                        <Tooltip title="点击查看所有artifact">
+                          <EyeOutlined
+                            style={{
+                              color: expandedProject === repo.name ? '#1746a2' : '#2563eb',
+                              fontSize: 26,
+                              cursor: 'pointer',
+                              transition: 'color 0.2s, transform 0.2s',
+                              marginRight: 2,
+                              transform: expandedProject === repo.name ? 'scale(1.18)' : 'scale(1)',
+                            }}
+                            onClick={async (e) => {
+                              e.stopPropagation();
+                              if (expandedProject === repo.name) {
+                                setExpandedProject(null);
+                                setProjectRepos([]);
+                                setRepoArtifactsMap({});
+                                return;
+                              }
+                              setExpandedProject(repo.name);
+                              setProjectReposLoading(true);
+                              try {
+                                const res = await axios.get(`https://mingpower.cn:8866/api/v2.0/projects/${repo.name}/repositories`, {
+                                  auth: {
+                                    username: 'admin',
+                                    password: '~E?h^pu%oc1',
+                                  },
+                                });
+                                setProjectRepos(res.data);
+                                const artifactsMap = {};
+                                for (const r of res.data) {
+                                  artifactsMap[r.name] = await fetchRepoArtifacts(repo.name, r.name.replace(`${repo.name}/`, ''));
+                                }
+                                setRepoArtifactsMap(artifactsMap);
+                              } catch (err) {
+                                setProjectRepos([]);
+                                setRepoArtifactsMap({});
+                              }
+                              setProjectReposLoading(false);
+                            }}
+                            onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.18)'}
+                            onMouseLeave={e => e.currentTarget.style.transform = expandedProject === repo.name ? 'scale(1.18)' : 'scale(1)'}
+                          />
+                        </Tooltip>
                       </span>
                     </div>
                   </Card>
@@ -268,11 +281,11 @@ const HarborRepoList = () => {
                               <table style={{ width: '100%', borderCollapse: 'collapse', background: 'transparent', marginBottom: 8 }}>
                                 <thead>
                                   <tr style={{ background: '#f0f5ff' }}>
-                                    <th style={{ padding: '6px 4px', fontWeight: 700, color: '#1d3557', fontSize: 13, borderRadius: 4, textAlign: 'left' }}>Tag</th>
-                                    <th style={{ padding: '6px 4px', fontWeight: 700, color: '#1d3557', fontSize: 13, borderRadius: 4, textAlign: 'left' }}>大小</th>
-                                    <th style={{ padding: '6px 4px', fontWeight: 700, color: '#1d3557', fontSize: 13, borderRadius: 4, textAlign: 'left' }}>Digest</th>
-                                    <th style={{ padding: '6px 4px', fontWeight: 700, color: '#1d3557', fontSize: 13, borderRadius: 4, textAlign: 'left' }}>架构</th>
-                                    <th style={{ padding: '6px 4px', fontWeight: 700, color: '#1d3557', fontSize: 13, borderRadius: 4, textAlign: 'left' }}>拉取命令</th>
+                                    <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left', verticalAlign: 'middle' }}>Tag</th>
+                                    <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left', verticalAlign: 'middle' }}>大小</th>
+                                    <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left', verticalAlign: 'middle' }}>Digest</th>
+                                    <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left', verticalAlign: 'middle' }}>架构</th>
+                                    <th style={{ padding: '8px 6px', fontWeight: 700, color: '#1d3557', fontSize: 14, borderRadius: 4, textAlign: 'left', verticalAlign: 'middle' }}>拉取命令</th>
                                   </tr>
                                 </thead>
                                 <tbody>
@@ -281,11 +294,11 @@ const HarborRepoList = () => {
                                       const pullCmd = `docker pull mingpower.cn:8866/${r.name}:${tag.name}`;
                                       return (
                                         <tr key={tag.name + tIdx} style={{ borderBottom: '1px solid #e0e7ef' }}>
-                                          <td style={{ padding: '6px 4px', fontWeight: 600, color: '#1890ff', fontSize: 13 }}>{tag.name}</td>
-                                          <td style={{ padding: '6px 4px', color: '#555', fontSize: 12 }}>{artifact.size ? (artifact.size / 1024 / 1024).toFixed(2) + ' MB' : '--'}</td>
-                                          <td style={{ padding: '6px 4px', color: '#888', fontSize: 12 }}>{artifact.digest ? artifact.digest.slice(0, 16) + '...' : '--'}</td>
-                                          <td style={{ padding: '6px 4px', color: '#888', fontSize: 12 }}>{artifact.extra_attrs && artifact.extra_attrs.architecture ? artifact.extra_attrs.architecture : '--'}</td>
-                                          <td style={{ padding: '6px 4px', color: '#2563eb', fontSize: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
+                                          <td style={{ padding: '8px 6px', fontWeight: 600, color: '#1890ff', fontSize: 14, textAlign: 'left', verticalAlign: 'middle' }}>{tag.name}</td>
+                                          <td style={{ padding: '8px 6px', color: '#555', fontSize: 13, textAlign: 'left', verticalAlign: 'middle' }}>{artifact.size ? (artifact.size / 1024 / 1024).toFixed(2) + ' MB' : '--'}</td>
+                                          <td style={{ padding: '8px 6px', color: '#888', fontSize: 13, textAlign: 'left', verticalAlign: 'middle' }}>{artifact.digest ? artifact.digest.slice(0, 16) + '...' : '--'}</td>
+                                          <td style={{ padding: '8px 6px', color: '#888', fontSize: 13, textAlign: 'left', verticalAlign: 'middle' }}>{artifact.extra_attrs && artifact.extra_attrs.architecture ? artifact.extra_attrs.architecture : '--'}</td>
+                                          <td style={{ padding: '8px 6px', color: '#2563eb', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6, textAlign: 'left', verticalAlign: 'middle' }}>
                                             <span style={{ userSelect: 'all' }}>{pullCmd}</span>
                                             <span
                                               style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
