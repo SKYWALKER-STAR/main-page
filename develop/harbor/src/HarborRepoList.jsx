@@ -59,7 +59,7 @@ const HarborRepoList = () => {
   return (
     <div style={{ padding: 32, maxWidth: 1200, margin: '0 auto' }}>
       <h2 style={{ marginBottom: 24, display: 'flex', alignItems: 'center', fontSize: 28 }}>
-        <img src={require('../../images/cloud-up-f.png')} alt="minicloud" style={{ width: 36, height: 36, marginRight: 12, verticalAlign: 'middle' }} />
+        <img src={require('./images/cloud-up-f.png')} alt="minicloud" style={{ width: 36, height: 36, marginRight: 12, verticalAlign: 'middle' }} />
         minicloud
       </h2>
       <Search
